@@ -1,3 +1,4 @@
+import "./parse.js"; // définit AnimeParse
 import { getPoster, setPoster } from "./posters.js";
 
 const APP = "http://127.0.0.1:6473";
@@ -77,10 +78,13 @@ async function onVideo(msg, tab) {
   if (!host || !(await getSites()).some((s) => matches(host, s))) return;
   const meta = await getMeta(tab);
   if (!meta || !meta.title) return;
+  const shown = AnimeParse.splitSeason(meta.title); // le poster, lui, cherche avec le titre complet
   await post("/update", {
     tab: tab.id,
-    title: meta.title,
-    season: meta.season,
+    title: shown.title,
+    season: shown.season ?? meta.season,
+    part: shown.part,
+    final: shown.final,
     episode: meta.episode,
     paused: msg.paused,
     currentTime: msg.currentTime,

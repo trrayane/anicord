@@ -86,7 +86,20 @@
     };
   }
 
-  const api = { parsePage, parseText };
+  // Pour l'affichage : « Shingeki no Kyojin The Final Season Part 2 »
+  // → titre « Shingeki no Kyojin », saison finale, partie 2.
+  function splitSeason(raw) {
+    let season = null, part = null, final = false;
+    const title = trimSep(String(raw || "")
+      .replace(/\s*\b(?:(?:the\s+)?final\s+season|saison\s+finale)\b/i, () => { final = true; return " "; })
+      .replace(/\s*\b(\d{1,2})(?:st|nd|rd|th|e|ème)\s+(?:season|saison)\b/i, (_, n) => { season = Number(n); return " "; })
+      .replace(/\s*\b(?:season|saison)\s+(\d{1,2})\b/i, (_, n) => { season = Number(n); return " "; })
+      .replace(/\s*\b(?:part|partie|cour)\s*(\d{1,2})\b/i, (_, n) => { part = Number(n); return " "; })
+      .replace(/\s+/g, " "));
+    return title ? { title, season, part, final } : { title: raw, season: null, part: null, final: false };
+  }
+
+  const api = { parsePage, parseText, splitSeason };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.AnimeParse = api;
 })(globalThis);

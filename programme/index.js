@@ -109,17 +109,27 @@ let timer = null;
 
 // Discord veut des textes de 2 à 128 caractères.
 const text = (s) => ([...s].slice(0, 120).join("")).padEnd(2, "\u200b");
+// Petit Mahoraga dans le coin du poster, hébergé sur le dépôt GitHub.
+const BADGE = "https://raw.githubusercontent.com/trrayane/anicord/main/docs/badge-";
 
 function buildActivity(c) {
   const state = [
-    c.season !== null && `Saison ${c.season}`,
+    c.final ? "Saison finale" : c.season !== null && `Saison ${c.season}`,
+    c.part !== null && `Partie ${c.part}`,
     c.episode !== null && `Épisode ${c.episode}`,
     c.paused && "En pause"
   ].filter(Boolean).join(" · ");
   const a = { type: 3, status_display_type: 2, details: text(c.title), instance: false };
   if (state) a.state = text(state);
   if (!c.paused) a.timestamps = { start: c.start, end: c.start + Math.round(c.duration * 1000) };
-  if (c.cover) a.assets = { large_image: c.cover, large_text: text(c.title) };
+  if (c.cover) {
+    a.assets = {
+      large_image: c.cover,
+      large_text: text(c.title),
+      small_image: BADGE + (c.paused ? "pause" : "play") + ".png",
+      small_text: c.paused ? "En pause" : "En lecture"
+    };
+  }
   return a;
 }
 
@@ -161,6 +171,7 @@ function update(m) {
   current = {
     tab: m.tab, title, duration,
     season: number(m.season), episode: number(m.episode),
+    part: number(m.part), final: m.final === true,
     paused: !!m.paused,
     position: time,
     // Discord refuse les adresses trop longues.
@@ -192,6 +203,8 @@ const server = http.createServer((req, res) => {
       now: current && {
         title: current.title,
         season: current.season,
+        part: current.part,
+        final: current.final,
         episode: current.episode,
         paused: current.paused,
         position: current.position + (current.paused ? 0 : (Date.now() - current.seen) / 1000),

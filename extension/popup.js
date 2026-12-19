@@ -31,7 +31,8 @@ function renderNow() {
   if (!now) return;
   $("now-title").textContent = now.title;
   $("now-ep").textContent = [
-    now.season !== null && `Saison ${now.season}`,
+    now.final ? "Saison finale" : now.season !== null && `Saison ${now.season}`,
+    now.part != null && `Partie ${now.part}`,
     now.episode !== null && `Épisode ${now.episode}`,
     now.paused && "En pause"
   ].filter(Boolean).join(" · ");
