@@ -177,3 +177,7 @@ Pour une nouvelle version : change `version` dans `extension/manifest.json`, rel
 ## Crédits
 
 Logo Mahoraga : illustration de **@max.m3tr**.
+
+## Licence
+
+Le code est sous licence [MIT](LICENSE) : tu peux l'utiliser, le modifier et le partager, en gardant la mention de l'auteur. Le logo Mahoraga (`extension/icons/`) n'est pas couvert par cette licence.
