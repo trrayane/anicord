@@ -233,10 +233,10 @@ programme/
 └─ config.json          Application ID Discord
 ```
 
-**Tests** : lecture des titres, et échange complet Chrome → programme → Discord avec un faux Discord.
+**Tests** : lecture des titres, choix du bon poster, et échange complet Chrome → programme → Discord avec un faux Discord.
 
 ```
-node --test extension/parse.test.js programme/index.test.js
+node --test extension/parse.test.js extension/posters.test.mjs programme/index.test.js
 ```
 
 **Installeur** (Windows, Node 20.12+) : un seul `.exe` qui contient Node, le programme et l'extension, avec l'icône Mahoraga et son empreinte SHA-256.

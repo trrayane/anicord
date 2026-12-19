@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Anicord",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvM8KB1XPi1PD1AuphS9o554cg5lyCHjQKjVRwZjnpBLTLJ8Kg6rCyZX4L+Hv+HxPjfk/Fz+AjctcAH5hSoZ2lHLN9pXrQ/LxS+I2k+jBt4fMXzmEpokWW5H2PT8aNbRPHB/thKMwUHoJP8BmQkrfDmNI0QU5eeJJgCoE3izPpTwCHKy1YpQyM9oKtDcnouk8c0HrRW+8BOwxwmp6RJPLp74EYkvFlDMoqsXXNIQ98CQDOjdJlJy3XtI6hp/FNQp3lMcTRfXhUPOLIXYb2ODUNMmCnpf6C93EZ3d5FLM1UUWbjTsXNX5WAey2D45IGzSXngZRWfuhwTH+hwyyni1VWQIDAQAB",
   "description": "Affiche sur Discord l'anime que tu regardes.",
   "minimum_chrome_version": "110",

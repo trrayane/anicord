@@ -19,11 +19,22 @@ export function sameTitle(query, names) {
   const a = norm(query);
   // « Frieren: Beyond Journey's End » compte comme « Frieren », mais pas « Interstellar 5555 ».
   const heads = names.flatMap((n) => [n, String(n || "").split(/\s*[:：–—]|\s-\s/)[0]]);
+  const words = a.split(" ");
+  // Titre long dont tous les mots sont présents, dans l'ordre : « Demon Slayer Le Train de l'Infini »
+  // dans « Demon Slayer Kimetsu no Yaiba Le Train de l'Infini ». Trop risqué pour un titre court.
+  const inOrder = (b) => { let i = 0; for (const w of b.split(" ")) if (w === words[i]) i++; return i === words.length; };
   return !!a && heads.some((n) => {
     const b = norm(n);
-    return !!b && (a === b || a.startsWith(b + " "));
+    if (words.length >= 4 && inOrder(b)) return true;
+    // « Jujutsu Kaisen 0 Le Film » ou « Suzume 2022 » comptent, mais pas « Vice-versa 2 » ni « Dune Deuxième partie ».
+    return !!b && (a === b || (a.startsWith(b + " ") && /^(?:(?:le |the )?(?:film|movie)|(?:19|20)\d\d)$/.test(a.slice(b.length + 1))));
   });
 }
+
+// « Inception (2010 film) » → « Inception » ; « Inception (soundtrack) » reste tel quel.
+const WIKI_KIND = /\s*\((?:[^)]*\s)?(?:film|série|serie|TV series|series|miniseries)(?:,? [^)]*)?\)$/i;
+const wikiName = (title) => title.replace(WIKI_KIND, "");
+const wikiFilm = (title) => /\((?:[^)]*\s)?film\b[^)]*\)$/i.test(title);
 
 // Garde les résultats au bon titre, en préférant un film pour un film et une série pour une série.
 function best(q, movie, items) {
@@ -74,17 +85,29 @@ const SOURCES = {
       + encodeURIComponent(q + (movie ? " film" : " TV series")));
     const pages = Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index);
     return best(q, movie, pages.map((p) => ({
-      // « Inception (2010 film) » → « Inception », mais « Inception (soundtrack) » reste tel quel.
-      names: [p.title.replace(/\s*\((?:[^)]*\s)?(?:film|TV series|series|miniseries)\)$/, "")],
-      isMovie: /\bfilm\)$/.test(p.title),
+      names: [wikiName(p.title)],
+      isMovie: wikiFilm(p.title),
       img: p.original?.source?.split("?")[0]
     })));
+  },
+  // Titres français (« Dune : Deuxième partie ») : le Wikipédia français donne le titre anglais,
+  // puis l'affiche vient de l'article anglais (le Wikipédia français n'héberge pas les affiches).
+  "Wikipédia FR": async (q, movie) => {
+    const fr = await getJson("https://fr.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=langlinks&lllang=en&generator=search&gsrlimit=5&gsrsearch="
+      + encodeURIComponent(q + (movie ? " film" : " série")));
+    const pages = Object.values(fr.query?.pages || {}).sort((a, b) => a.index - b.index)
+      .filter((p) => p.langlinks?.[0]?.["*"] && sameTitle(q, [wikiName(p.title)]));
+    const page = pages.find((p) => wikiFilm(p.title) === movie) || pages[0];
+    if (!page) return null;
+    const en = await getJson("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=original&pilicense=any&titles="
+      + encodeURIComponent(page.langlinks[0]["*"]));
+    return Object.values(en.query?.pages || {})[0]?.original?.source?.split("?")[0];
   }
 };
 
 async function search(key, title, season, movie) {
   const queries = season > 1 ? [`${title} Season ${season}`, title] : [title];
-  const names = ["AniList", "Jikan", "Kitsu", ...(movie ? ["Wikipedia", "TVMaze"] : ["TVMaze", "Wikipedia"])];
+  const names = ["AniList", "Jikan", "Kitsu", ...(movie ? ["Wikipedia", "Wikipédia FR", "TVMaze"] : ["TVMaze", "Wikipedia", "Wikipédia FR"])];
   const problems = [];
   for (const name of names) {
     const find = SOURCES[name];
