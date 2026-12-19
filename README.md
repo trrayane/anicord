@@ -46,9 +46,9 @@
 
 ## Installation (Windows)
 
-1. **Télécharge [`anicord-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe)** et double-clique dessus.
+1. **Télécharge [`anicord-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe)** (environ 85 Mo, icône Mahoraga) et double-clique dessus. Pas besoin d'installer Node.js.
    > Windows peut afficher « Windows a protégé votre ordinateur » : le fichier n'est pas signé. Clique sur **Informations complémentaires → Exécuter quand même**.
-2. L'installeur copie Anicord, l'inscrit dans Chrome, puis ouvre le dossier de l'extension. Son chemin est déjà copié.
+2. L'installeur copie Anicord dans `%LOCALAPPDATA%\Anicord`, l'inscrit dans Chrome et Edge, et l'ajoute aux **Applications installées** de Windows. Il ouvre ensuite le dossier de l'extension, dont le chemin est déjà copié.
 3. Dans Chrome, ouvre `chrome://extensions` et active **Developer mode** (en haut à droite).
 4. Clique sur **Load unpacked**, colle le chemin avec **Ctrl + V** dans la barre du haut, puis **Select Folder**.
 5. Clique sur la pièce de puzzle 🧩 puis sur l'épingle 📌 à côté d'Anicord pour garder l'icône visible.
@@ -168,7 +168,9 @@ programme/
 node programme/build-exe.js
 ```
 
-Le fichier `dist/anicord-setup.exe` contient Node, le programme et l'extension. Publie-le dans les **Releases** du dépôt.
+Le fichier `dist/anicord-setup.exe` contient Node, le programme et l'extension. Le build lui donne l'icône Mahoraga (faite à partir de `extension/icons`) et le nom « Anicord », visible dans le Gestionnaire des tâches. `postject` et `resedit-cli` sont téléchargés automatiquement par `npx`.
+
+Pour une nouvelle version : change `version` dans `extension/manifest.json`, relance le build, puis publie le `.exe` dans une nouvelle **Release** du dépôt.
 
 **Utiliser ta propre application Discord** : crée-la sur le [portail développeur](https://discord.com/developers/applications) et mets son *Application ID* dans `programme/config.json`. Le nom de l'application est celui affiché sur Discord.
 
