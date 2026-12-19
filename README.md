@@ -48,6 +48,8 @@
 
 1. **Télécharge [`anicord-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe)** (environ 85 Mo, icône Mahoraga) et double-clique dessus. Pas besoin d'installer Node.js.
    > Windows peut afficher « Windows a protégé votre ordinateur » : le fichier n'est pas signé. Clique sur **Informations complémentaires → Exécuter quand même**.
+   >
+   > **Vérifier que le fichier est authentique** : télécharge-le uniquement depuis les [Releases](https://github.com/trrayane/anicord/releases). Dans PowerShell, `Get-FileHash anicord-setup.exe` doit donner exactement l'empreinte SHA-256 écrite dans la Release.
 2. L'installeur copie Anicord dans `%LOCALAPPDATA%\Anicord`, l'inscrit dans Chrome et Edge, et l'ajoute aux **Applications installées** de Windows. Il ouvre ensuite le dossier de l'extension, dont le chemin est déjà copié.
 3. Dans Chrome, ouvre `chrome://extensions` et active **Developer mode** (en haut à droite).
 4. Clique sur **Load unpacked**, colle le chemin avec **Ctrl + V** dans la barre du haut, puis **Select Folder**.
@@ -99,7 +101,6 @@ flowchart LR
    | AniList, Jikan (MyAnimeList), Kitsu | les animes et les films d'animation |
    | TVMaze | les séries |
    | Wikipédia | les films |
-   | L'image de la page | en dernier recours |
 
    Elle vérifie que le titre trouvé correspond bien, pour ne pas afficher le poster d'un autre anime au nom proche.
 3. **Le programme Anicord**, lancé par Chrome, transmet le tout à Discord.
@@ -129,7 +130,7 @@ flowchart LR
 
 Quand une série porte le même nom qu'un anime, Anicord peut confondre les deux. Ouvre la fenêtre Anicord → **Corriger le titre, l'épisode ou le poster**, et colle le lien de la bonne image. Elle est gardée pour ce titre.
 
-Si la fenêtre affiche « Poster introuvable (…) », la raison est écrite entre parenthèses.
+Si la fenêtre affiche « Poster introuvable (…) », la raison est écrite entre parenthèses, et Discord montre l'icône Anicord à la place. Anicord n'utilise jamais l'image de la page : un site ne peut pas choisir ce qui s'affiche sur ton profil.
 
 </details>
 

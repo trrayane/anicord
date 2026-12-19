@@ -120,7 +120,8 @@ async function setSite({ host, enabled, tabId }) {
 }
 
 async function saveFix({ detected, title, episode, url, poster }) {
-  await setPoster(title || detected, poster);
+  // Vide = retirer le poster choisi ; sinon un lien https:// que Discord accepte (256 caractères max).
+  if (!poster || (/^https:\/\/\S+$/.test(poster) && poster.length <= 256)) await setPoster(title || detected, poster);
   const { aliases } = await chrome.storage.local.get({ aliases: {} });
   if (title && title !== detected) aliases[detected] = title;
   else delete aliases[detected];
@@ -140,6 +141,8 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     saveFix: () => saveFix(msg)
   };
   if (!jobs[msg.type]) return;
+  // Les pages n'envoient que « video » et « stop » ; les réglages viennent seulement de la fenêtre.
+  if (sender.tab && msg.type !== "video" && msg.type !== "stop") return;
   Promise.resolve(jobs[msg.type]()).then((r) => reply(r ?? null), () => reply(null));
   return true;
 });

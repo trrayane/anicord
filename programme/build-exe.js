@@ -1,5 +1,5 @@
 // Fabrique dist/anicord-setup.exe (Windows) avec Node SEA : node programme/build-exe.js
-// Il faut Node 20.12+ sous Windows ; postject et resedit-cli sont téléchargés par npx.
+// Il faut Node 20.12+ sous Windows ; postject et resedit-cli (versions figées) sont téléchargés par npx.
 const fs = require("fs");
 const path = require("path");
 const { execFileSync, execSync } = require("child_process");
@@ -53,8 +53,12 @@ const exe = path.join(dist, "anicord-setup.exe");
 const version = JSON.parse(fs.readFileSync(path.join(ext, "manifest.json"), "utf8")).version + ".0";
 fs.copyFileSync(process.execPath, exe);
 // Avant postject : resedit réécrit les ressources du .exe.
-execSync(`npx --yes resedit-cli --ignore-signed "${exe}" "${exe}" --delete-allicon --icon 1,"${ico}"`
+// Versions figées : une nouvelle version piratée de ces outils ne finirait pas dans le .exe.
+execSync(`npx --yes resedit-cli@3.1.1 --ignore-signed "${exe}" "${exe}" --delete-allicon --icon 1,"${ico}"`
   + ` --product-name Anicord --file-description Anicord --company-name trrayane --original-filename anicord.exe`
   + ` --file-version ${version} --product-version ${version}`, { stdio: "inherit" });
-execSync(`npx --yes postject "${exe}" NODE_SEA_BLOB "${blob}" --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2`, { stdio: "inherit" });
-console.log("Prêt :", exe);
+execSync(`npx --yes postject@1.0.0-alpha.6 "${exe}" NODE_SEA_BLOB "${blob}" --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2`, { stdio: "inherit" });
+// Empreinte à publier avec la Release, pour que chacun vérifie que le fichier vient bien d'ici.
+const sha = require("crypto").createHash("sha256").update(fs.readFileSync(exe)).digest("hex");
+fs.writeFileSync(exe + ".sha256", `${sha}  anicord-setup.exe\n`);
+console.log("Prêt :", exe, "\nSHA-256 :", sha);

@@ -10,21 +10,29 @@
   header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
   header img { width: 44px; height: 44px; }
   h1 { margin: 0; font-size: 15px; font-weight: 700; }
-  #status { margin: 0; color: var(--soft); font-size: 13px; }
+  #status { margin: 0; color: #d4d4d8; font-size: 13px; }
   #status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--dot, #6b6b70); }
   #status.ok { --dot: #3ba55d; }
   #status.warn { --dot: #f0a020; }
   #status.bad { --dot: #ed4245; }
   section { padding: 14px 16px; border-top: 1px solid var(--line); }
+  /* Poster flouté en fond, fondu vers le noir en bas. */
+  #hero { position: relative; overflow: hidden; isolation: isolate; }
+  #backdrop { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover;
+    filter: blur(26px) saturate(1.4) brightness(.5); z-index: -2; }
+  #hero:has(#backdrop:not([hidden]))::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(to bottom, rgba(0,0,0,.15), rgba(0,0,0,.35) 55%, #000); }
+  #hero #now { border-top: 0; padding-top: 6px; padding-bottom: 18px; }
   #now { display: flex; gap: 14px; }
-  #cover { width: 76px; height: 108px; object-fit: cover; border-radius: 6px; background: #1a1a1c; flex: none; }
+  #cover { width: 84px; height: 120px; object-fit: cover; border-radius: 8px; background: #1a1a1c; flex: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.12); }
   .info { min-width: 0; flex: 1; display: flex; flex-direction: column; }
-  #now-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere;
+  #now-title { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.2; text-shadow: 0 1px 8px rgba(0,0,0,.5); overflow-wrap: anywhere;
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  #now-ep { margin: 4px 0 0; color: var(--soft); }
-  .bar { margin-top: auto; height: 4px; border-radius: 2px; background: #333337; overflow: hidden; }
+  #now-ep { margin: 4px 0 0; color: #d4d4d8; }
+  .bar { margin-top: auto; height: 5px; border-radius: 3px; background: rgba(255,255,255,.2); overflow: hidden; }
   #fill { height: 100%; width: 0; background: #fff; }
-  .times { display: flex; justify-content: space-between; margin-top: 4px; color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+  .times { display: flex; justify-content: space-between; margin-top: 4px; color: #d4d4d8; font-size: 12px; font-variant-numeric: tabular-nums; }
   #poster-error, #idle { margin: 0; color: var(--soft); }
   .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
   .toggle b { display: block; font-weight: 600; overflow-wrap: anywhere; }
@@ -47,6 +55,8 @@
 </style>
 </head>
 <body>
+  <div id="hero">
+  <img id="backdrop" alt="" hidden>
   <header>
     <img src="icons/logo.png" alt="">
     <div>
@@ -64,6 +74,7 @@
       <div class="times"><span id="pos"></span><span id="dur"></span></div>
     </div>
   </section>
+  </div>
   <section id="poster-box" hidden><p id="poster-error"></p></section>
   <section id="idle-box" hidden><p id="idle">Lance un épisode pour l'afficher sur Discord.</p></section>
 

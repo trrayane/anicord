@@ -50,13 +50,12 @@
       }
       const og = document.querySelector('meta[property="og:title"]');
       const h1 = document.querySelector("h1");
-      const img = document.querySelector('meta[property="og:image"]');
-      reply({ image: img ? img.content : "", ...AnimeParse.parsePage({
+      reply(AnimeParse.parsePage({
         jsonLd,
         docTitle: document.title,
         ogTitle: og ? og.content : "",
         h1: h1 ? h1.textContent : ""
-      }) });
+      }));
     });
   }
 })();

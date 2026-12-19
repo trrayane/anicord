@@ -27,6 +27,8 @@ function renderNow() {
   $("poster-box").hidden = !error;
   if (error) $("poster-error").textContent = "Poster introuvable (" + error + ")";
   $("now").hidden = !now;
+  $("backdrop").hidden = !(now && now.cover);
+  if (now && now.cover && $("backdrop").src !== now.cover) $("backdrop").src = now.cover;
   $("idle-box").hidden = !app || !!now;
   if (!now) return;
   $("now-title").textContent = now.title;

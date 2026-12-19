@@ -1,5 +1,5 @@
 // Cherche le poster : lien choisi à la main, puis AniList, Jikan, Kitsu (animes),
-// TVMaze et Wikipédia (séries et films), et enfin l'image de la page.
+// TVMaze et Wikipédia (séries et films).
 const searching = new Map();
 const errors = new Map();
 const RETRY_MS = 60_000;
@@ -107,7 +107,7 @@ async function search(key, title, season, movie) {
 }
 
 // Répond tout de suite avec ce qu'on a ; la recherche continue en arrière-plan.
-export async function getPoster({ title, season, episode, image }) {
+export async function getPoster({ title, season, episode }) {
   const { posters } = await chrome.storage.local.get({ posters: {} });
   if (posters[title]) return { cover: posters[title], custom: posters[title] };
   const movie = season == null && episode == null; // ni saison ni épisode : sûrement un film
@@ -118,8 +118,8 @@ export async function getPoster({ title, season, episode, image }) {
   if (!searching.has(key) && !(failed && Date.now() - failed.at < RETRY_MS)) {
     searching.set(key, search(key, title, season, movie).finally(() => searching.delete(key)));
   }
-  if (!failed) return { cover: null };
-  return { cover: /^https:/.test(image || "") ? image : null, error: failed.text };
+  // Jamais l'image de la page : un site pourrait mettre n'importe quoi sur ton profil.
+  return failed ? { cover: null, error: failed.text } : { cover: null };
 }
 
 export async function setPoster(title, url) {
