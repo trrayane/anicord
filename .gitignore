@@ -4,3 +4,6 @@ programme/lanceur.sh
 programme/com.*.json
 
 node_modules/
+
+# Fabriqué par build-exe.js : à publier dans les Releases, pas dans le code
+dist/

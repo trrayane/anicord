@@ -1,4 +1,5 @@
-// Cherche le poster : lien choisi à la main, puis AniList, Jikan, Kitsu, et enfin l'image de la page.
+// Cherche le poster : lien choisi à la main, puis AniList, Jikan, Kitsu (animes),
+// TVMaze et Wikipédia (séries et films), et enfin l'image de la page.
 const searching = new Map();
 const errors = new Map();
 const RETRY_MS = 60_000;
@@ -9,37 +10,87 @@ async function getJson(url, options) {
   return r.json();
 }
 
+// Même titre, sans accents, ponctuation ni « Season 2 » : les sites renvoient toujours
+// un résultat, même pour un autre anime au nom proche.
+export function sameTitle(query, names) {
+  const norm = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+    .replace(/\b(?:\d+(?:st|nd|rd|th)\s+season|(?:season|saison|part|partie|cour)\s*\d+)\b/g, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const a = norm(query);
+  // « Frieren: Beyond Journey's End » compte comme « Frieren », mais pas « Interstellar 5555 ».
+  const heads = names.flatMap((n) => [n, String(n || "").split(/\s*[:：–—]|\s-\s/)[0]]);
+  return !!a && heads.some((n) => {
+    const b = norm(n);
+    return !!b && (a === b || a.startsWith(b + " "));
+  });
+}
+
+// Garde les résultats au bon titre, en préférant un film pour un film et une série pour une série.
+function best(q, movie, items) {
+  const ok = items.filter((i) => i.img && sameTitle(q, i.names));
+  return (ok.find((i) => i.isMovie === movie) || ok[0])?.img;
+}
+
 const SOURCES = {
-  AniList: async (q) => {
+  AniList: async (q, movie) => {
     const r = await getJson("https://graphql.anilist.co", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        query: "query($s:String){Media(search:$s,type:ANIME){coverImage{extraLarge large}}}",
+        query: "query($s:String){Page(perPage:10){media(search:$s,type:ANIME){format synonyms title{romaji english native} coverImage{extraLarge large}}}}",
         variables: { s: q }
       })
     });
-    const img = r.data?.Media?.coverImage;
-    return img?.extraLarge || img?.large;
+    return best(q, movie, (r.data?.Page?.media || []).map((m) => ({
+      names: [m.title.romaji, m.title.english, m.title.native, ...(m.synonyms || [])],
+      isMovie: m.format === "MOVIE",
+      img: m.coverImage?.extraLarge || m.coverImage?.large
+    })));
   },
-  Jikan: async (q) => {
-    const r = await getJson("https://api.jikan.moe/v4/anime?limit=1&q=" + encodeURIComponent(q));
-    return r.data?.[0]?.images?.jpg?.large_image_url;
+  Jikan: async (q, movie) => {
+    const r = await getJson("https://api.jikan.moe/v4/anime?limit=10&q=" + encodeURIComponent(q));
+    return best(q, movie, (r.data || []).map((a) => ({
+      names: (a.titles || []).map((t) => t.title),
+      isMovie: a.type === "Movie",
+      img: a.images?.jpg?.large_image_url
+    })));
   },
-  Kitsu: async (q) => {
-    const r = await getJson("https://kitsu.app/api/edge/anime?page%5Blimit%5D=1&filter%5Btext%5D=" + encodeURIComponent(q));
-    const img = r.data?.[0]?.attributes?.posterImage;
-    return img?.large || img?.original;
+  Kitsu: async (q, movie) => {
+    const r = await getJson("https://kitsu.app/api/edge/anime?page%5Blimit%5D=10&filter%5Btext%5D=" + encodeURIComponent(q));
+    return best(q, movie, (r.data || []).map(({ attributes: a }) => ({
+      names: [a.canonicalTitle, ...Object.values(a.titles || {}), ...(a.abbreviatedTitles || [])],
+      isMovie: a.subtype === "movie",
+      img: a.posterImage?.large || a.posterImage?.original
+    })));
+  },
+  TVMaze: async (q, movie) => {
+    const r = await getJson("https://api.tvmaze.com/search/shows?q=" + encodeURIComponent(q));
+    return best(q, movie, r.map(({ show }) => ({ names: [show.name], isMovie: false, img: show.image?.original })));
+  },
+  // L'image principale d'un article de film est presque toujours son affiche.
+  Wikipedia: async (q, movie) => {
+    // pilicense=any : les affiches sont protégées, sans ça Wikipédia ne les donne pas.
+    const r = await getJson("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=original&pilicense=any&generator=search&gsrlimit=5&gsrsearch="
+      + encodeURIComponent(q + (movie ? " film" : " TV series")));
+    const pages = Object.values(r.query?.pages || {}).sort((a, b) => a.index - b.index);
+    return best(q, movie, pages.map((p) => ({
+      // « Inception (2010 film) » → « Inception », mais « Inception (soundtrack) » reste tel quel.
+      names: [p.title.replace(/\s*\((?:[^)]*\s)?(?:film|TV series|series|miniseries)\)$/, "")],
+      isMovie: /\bfilm\)$/.test(p.title),
+      img: p.original?.source?.split("?")[0]
+    })));
   }
 };
 
-async function search(key, title, season) {
+async function search(key, title, season, movie) {
   const queries = season > 1 ? [`${title} Season ${season}`, title] : [title];
+  const names = ["AniList", "Jikan", "Kitsu", ...(movie ? ["Wikipedia", "TVMaze"] : ["TVMaze", "Wikipedia"])];
   const problems = [];
-  for (const [name, find] of Object.entries(SOURCES)) {
+  for (const name of names) {
+    const find = SOURCES[name];
     for (const q of queries) {
       try {
-        const url = await find(q);
+        const url = await find(q, movie);
         if (url) {
           const { covers } = await chrome.storage.session.get({ covers: {} });
           await chrome.storage.session.set({ covers: { ...covers, [key]: url } });
@@ -56,15 +107,16 @@ async function search(key, title, season) {
 }
 
 // Répond tout de suite avec ce qu'on a ; la recherche continue en arrière-plan.
-export async function getPoster({ title, season, image }) {
+export async function getPoster({ title, season, episode, image }) {
   const { posters } = await chrome.storage.local.get({ posters: {} });
   if (posters[title]) return { cover: posters[title], custom: posters[title] };
-  const key = `${title}|${season}`;
+  const movie = season == null && episode == null; // ni saison ni épisode : sûrement un film
+  const key = `${title}|${season}|${movie}`;
   const { covers } = await chrome.storage.session.get({ covers: {} });
   if (covers[key]) return { cover: covers[key] };
   const failed = errors.get(key);
   if (!searching.has(key) && !(failed && Date.now() - failed.at < RETRY_MS)) {
-    searching.set(key, search(key, title, season).finally(() => searching.delete(key)));
+    searching.set(key, search(key, title, season, movie).finally(() => searching.delete(key)));
   }
   if (!failed) return { cover: null };
   return { cover: /^https:/.test(image || "") ? image : null, error: failed.text };
