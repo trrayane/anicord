@@ -174,10 +174,6 @@ Pour une nouvelle version : change `version` dans `extension/manifest.json`, rel
 
 **Utiliser ta propre application Discord** : crée-la sur le [portail développeur](https://discord.com/developers/applications) et mets son *Application ID* dans `programme/config.json`. Le nom de l'application est celui affiché sur Discord.
 
-## Crédits
-
-Logo Mahoraga : illustration de **@max.m3tr**.
-
 ## Licence
 
 Le code est sous licence [MIT](LICENSE) : tu peux l'utiliser, le modifier et le partager, en gardant la mention de l'auteur. Le logo Mahoraga (`extension/icons/`) n'est pas couvert par cette licence.
