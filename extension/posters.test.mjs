@@ -1,7 +1,16 @@
 // Lancer : node --test extension/posters.test.mjs
 import test from "node:test";
 import assert from "node:assert";
-import { sameTitle } from "./posters.js";
+import { sameTitle, seasonOf } from "./posters.js";
+
+test("lit la saison et la partie d'un titre", () => {
+  assert.strictEqual(seasonOf("Frieren"), "1|1");
+  assert.strictEqual(seasonOf("Jujutsu Kaisen 2nd Season"), "2|1");
+  assert.strictEqual(seasonOf("Kusuriya no Hitorigoto Season 2"), "2|1");
+  assert.strictEqual(seasonOf("Shingeki no Kyojin: The Final Season Part 2"), "F|2");
+  assert.strictEqual(seasonOf("Mushoku Tensei II: Isekai Ittara Honki Dasu"), "2|1");
+  assert.strictEqual(seasonOf("Mushoku Tensei II Part 2"), "2|2");
+});
 
 test("accepte le même titre, écrit autrement", () => {
   assert.ok(sameTitle("Kusuriya no Hitorigoto 3rd Season", ["Kusuriya no Hitorigoto"]));

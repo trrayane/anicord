@@ -36,11 +36,23 @@ const WIKI_KIND = /\s*\((?:[^)]*\s)?(?:film|série|serie|TV series|series|minise
 const wikiName = (title) => title.replace(WIKI_KIND, "");
 const wikiFilm = (title) => /\((?:[^)]*\s)?film\b[^)]*\)$/i.test(title);
 
-// Garde les résultats au bon titre, en préférant un film pour un film et une série pour une série.
+// Garde les résultats au bon titre ; search choisit ensuite la bonne saison.
 function best(q, movie, items) {
-  const ok = items.filter((i) => i.img && sameTitle(q, i.names));
-  return (ok.find((i) => i.isMovie === movie) || ok[0])?.img;
+  return items.filter((i) => i.img && sameTitle(q, i.names));
 }
+
+// Saison et partie écrites dans un titre : « 2nd Season » → « 2|1 », « The Final Season Part 2 » → « F|2 ».
+// sameTitle les ignore pour comparer les noms, donc on les compare ici, sinon la saison 1 gagne toujours.
+export function seasonOf(name) {
+  const s = String(name || "").toLowerCase();
+  const n = s.match(/(\d+)(?:st|nd|rd|th|e|ème)\s+(?:season|saison)|(?:season|saison)\s*(\d+)/);
+  const p = s.match(/\b(?:part|partie|cour)\s*(\d+)/);
+  const roman = s.match(/\s(ii|iii|iv)(?=\s|:|$)/); // « Mushoku Tensei II »
+  const season = /final season|saison finale/.test(s) ? "F"
+    : n ? Number(n[1] || n[2]) : roman ? ({ ii: 2, iii: 3, iv: 4 })[roman[1]] : 1;
+  return `${season}|${p ? Number(p[1]) : 1}`;
+}
+const seasonOfItem = (i) => i.names.map(seasonOf).find((k) => k !== "1|1") || "1|1";
 
 const SOURCES = {
   AniList: async (q, movie) => {
@@ -98,34 +110,41 @@ const SOURCES = {
     const pages = Object.values(fr.query?.pages || {}).sort((a, b) => a.index - b.index)
       .filter((p) => p.langlinks?.[0]?.["*"] && sameTitle(q, [wikiName(p.title)]));
     const page = pages.find((p) => wikiFilm(p.title) === movie) || pages[0];
-    if (!page) return null;
+    if (!page) return [];
     const en = await getJson("https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=original&pilicense=any&titles="
       + encodeURIComponent(page.langlinks[0]["*"]));
-    return Object.values(en.query?.pages || {})[0]?.original?.source?.split("?")[0];
+    const img = Object.values(en.query?.pages || {})[0]?.original?.source?.split("?")[0];
+    return img ? [{ names: [wikiName(page.title)], isMovie: wikiFilm(page.title), img }] : [];
   }
 };
 
 async function search(key, title, season, movie) {
   const queries = season > 1 ? [`${title} Season ${season}`, title] : [title];
   const names = ["AniList", "Jikan", "Kitsu", ...(movie ? ["Wikipedia", "Wikipédia FR", "TVMaze"] : ["TVMaze", "Wikipedia", "Wikipédia FR"])];
+  const want = seasonOf(queries[0]);
+  const save = async (url) => {
+    const { covers } = await chrome.storage.session.get({ covers: {} });
+    await chrome.storage.session.set({ covers: { ...covers, [key]: url } });
+    errors.delete(key);
+  };
   const problems = [];
+  let fallback = null; // bon titre mais autre saison : seulement si aucune source n'a la bonne
   for (const name of names) {
     const find = SOURCES[name];
     for (const q of queries) {
       try {
-        const url = await find(q, movie);
-        if (url) {
-          const { covers } = await chrome.storage.session.get({ covers: {} });
-          await chrome.storage.session.set({ covers: { ...covers, [key]: url } });
-          errors.delete(key);
-          return;
-        }
-        problems.push(`${name} : aucun résultat`);
+        const items = await find(q, movie);
+        const good = items.filter((i) => seasonOfItem(i) === want);
+        const pick = good.find((i) => i.isMovie === movie) || good[0];
+        if (pick) return save(pick.img);
+        if (items.length) fallback ??= (items.find((i) => i.isMovie === movie) || items[0]).img;
+        problems.push(`${name} : ${items.length ? "pas la bonne saison" : "aucun résultat"}`);
       } catch (e) {
         problems.push(`${name} : ${e.name === "TimeoutError" ? "trop lent" : e.message}`);
       }
     }
   }
+  if (fallback) return save(fallback);
   errors.set(key, { at: Date.now(), text: [...new Set(problems)].join(", ") });
 }
 

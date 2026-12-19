@@ -8,8 +8,10 @@
     return String(text || "")
       .replace(/\s+/g, " ")
       .replace(/\s[-|–—]\s*(?:watch|regarder|voir)\s+(?:on|sur)\s.*$/i, "")
-      .replace(/^\s*(?:watch|regarder|voir)\s+/i, "")
-      .replace(/(?:^|\s)(?:vostfr|vost|vf|english (?:sub|dub)(?:bed)?|en streaming|streaming|gratuit)(?=$|[\s|,-])/gi, " ")
+      .replace(/^\s*(?:watch|regarder|voir|film)\s+/i, "")
+      // Mots des sites de streaming, qui empêchent de trouver le poster.
+      .replace(/(?:^|\s)(?:vostfr|vost|vff|vfq|vf|truefrench|english (?:sub|dub)(?:bed)?|en streaming|streaming|gratuit|film complet|en entier|u?hd|fhd|4k|\d{3,4}p)(?=$|[\s|,-])/gi, " ")
+      .replace(/\s+complet\s*$/i, "")
       .replace(/\s+/g, " ")
       .trim();
   }
