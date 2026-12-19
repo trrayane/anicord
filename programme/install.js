@@ -18,8 +18,8 @@ const node = win && /[^\x20-\x7e]|%/.test(process.execPath) ? "node" : process.e
 
 if (!remove) {
   fs.writeFileSync(launcher, win
-    ? `@echo off\r\n"${node}" "%~dp0index.js" --native\r\n`
-    : `#!/bin/sh\nexec "${node}" "$(dirname "$0")/index.js" --native\n`);
+    ? `@echo off\r\n"${node}" "%~dp0index.js"\r\n`
+    : `#!/bin/sh\nexec "${node}" "$(dirname "$0")/index.js"\n`);
   if (!win) fs.chmodSync(launcher, 0o755);
   fs.writeFileSync(manifest, JSON.stringify({
     name: NAME,

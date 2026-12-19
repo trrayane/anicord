@@ -1,7 +1,6 @@
 import "./parse.js"; // définit AnimeParse
 import { getPoster, setPoster } from "./posters.js";
 
-const APP = "http://127.0.0.1:6473";
 const DEFAULT_SITES = ["crunchyroll.com", "animationdigitalnetwork.com"];
 
 function hostOf(url) {
@@ -19,40 +18,42 @@ async function getSites() {
 
 const matches = (host, site) => host === site || host.endsWith("." + site);
 
-// Chrome lance le programme local tout seul (voir programme/installer.bat).
+// Chrome lance le programme et ouvre un tuyau privé vers lui : tout passe par là.
 let port = null;
-function launch() {
-  if (port) return;
+let nextId = 0;
+const waiting = new Map(); // réponses attendues du programme, par numéro
+
+function connect() {
+  if (port) return port;
   port = chrome.runtime.connectNative("com.anicord.presence");
-  port.onDisconnect.addListener(() => {
-    void chrome.runtime.lastError;
-    port = null;
+  port.onMessage.addListener((m) => {
+    const done = waiting.get(m && m.id);
+    if (done) { waiting.delete(m.id); done(m); }
   });
+  port.onDisconnect.addListener(() => {
+    void chrome.runtime.lastError; // pas installé, ou programme arrêté
+    port = null;
+    for (const done of waiting.values()) done(null);
+    waiting.clear();
+  });
+  return port;
 }
 
-// Contacte le programme, en le lançant s'il ne tourne pas encore.
-async function call(path, options, start = true) {
-  for (let i = 0; i < 10; i++) {
-    try {
-      return await fetch(APP + path, options);
-    } catch (e) {
-      if (!start) throw e;
-      if (i === 0) launch();
-      else if (!port) break; // pas installé
-      await new Promise((r) => setTimeout(r, 400));
-    }
-  }
-  throw new Error("programme indisponible");
-}
-
-async function post(path, body) {
+// launch = false : ne lance pas le programme juste pour lui dire d'arrêter.
+function send(msg, launch = true) {
   try {
-    await call(path, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body)
-    }, path !== "/stop");
+    if (port || launch) connect().postMessage(msg);
   } catch {}
+}
+
+// État du programme pour la petite fenêtre ; null s'il n'est pas installé.
+function getStatus() {
+  return new Promise((resolve) => {
+    const id = ++nextId;
+    waiting.set(id, resolve);
+    send({ type: "status", id });
+    setTimeout(() => { if (waiting.delete(id)) resolve(null); }, 3000);
+  });
 }
 
 // Infos détectées sur la page + corrections faites par l'utilisateur.
@@ -79,7 +80,8 @@ async function onVideo(msg, tab) {
   const meta = await getMeta(tab);
   if (!meta || !meta.title) return;
   const shown = AnimeParse.splitSeason(meta.title); // le poster, lui, cherche avec le titre complet
-  await post("/update", {
+  send({
+    type: "update",
     tab: tab.id,
     title: shown.title,
     season: shown.season ?? meta.season,
@@ -96,8 +98,7 @@ async function onVideo(msg, tab) {
 async function popupState() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const host = tab ? hostOf(tab.url) : "";
-  let app = null;
-  try { app = await (await call("/status")).json(); } catch {}
+  const app = await getStatus();
   const enabled = !!host && (await getSites()).some((s) => matches(host, s));
   const meta = host ? await getMeta(tab) : null;
   return {
@@ -115,7 +116,7 @@ async function setSite({ host, enabled, tabId }) {
   let sites = (await getSites()).filter((s) => !matches(host, s));
   if (enabled) sites.push(host);
   await chrome.storage.local.set({ sites });
-  if (!enabled) await post("/stop", { tab: tabId });
+  if (!enabled) send({ type: "stop", tab: tabId }, false);
 }
 
 async function saveFix({ detected, title, episode, url, poster }) {
@@ -133,7 +134,7 @@ async function saveFix({ detected, title, episode, url, poster }) {
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   const jobs = {
     video: () => sender.tab && onVideo(msg, sender.tab),
-    stop: () => sender.tab && post("/stop", { tab: sender.tab.id }),
+    stop: () => sender.tab && send({ type: "stop", tab: sender.tab.id }, false),
     state: popupState,
     setSite: () => setSite(msg),
     saveFix: () => saveFix(msg)
@@ -143,4 +144,4 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   return true;
 });
 
-chrome.tabs.onRemoved.addListener((tab) => post("/stop", { tab }));
+chrome.tabs.onRemoved.addListener((tab) => send({ type: "stop", tab }, false));

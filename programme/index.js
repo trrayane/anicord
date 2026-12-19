@@ -1,20 +1,15 @@
-// Reçoit les infos de l'extension et les envoie à l'appli Discord.
-// Aucune dépendance : Node.js 18+ suffit.
-const http = require("http");
+// Reçoit les infos de l'extension par le tuyau que Chrome ouvre en le lançant,
+// et les envoie à l'appli Discord. Aucune dépendance : Node.js 18+ suffit.
 const net = require("net");
 const fs = require("fs");
 const path = require("path");
 const { randomUUID } = require("crypto");
 
-// Lancé par Chrome : stdout lui est réservé, et on s'arrête quand Chrome se ferme.
-if (process.argv.includes("--native")) {
-  console.log = console.error;
-  process.stdin.resume();
-  process.stdin.on("end", () => process.exit(0));
-  process.stdin.on("error", () => process.exit(0));
-}
+// stdout est réservé aux messages pour Chrome ; on s'arrête quand Chrome se ferme.
+console.log = console.error;
+process.stdin.on("end", () => process.exit(0));
+process.stdin.on("error", () => process.exit(0));
 
-const PORT = 6473;
 const STALE_MS = 90_000; // plus de nouvelles du lecteur : on efface
 const MIN_GAP_MS = 4_000; // Discord limite la fréquence des mises à jour
 
@@ -190,49 +185,48 @@ setInterval(() => {
   if (current && Date.now() - current.seen > STALE_MS) { current = null; sync(); }
 }, 10_000);
 
-// ---------- Serveur local (extension uniquement) ----------
-const server = http.createServer((req, res) => {
-  const done = (code, body = {}) => {
-    res.writeHead(code, { "Content-Type": "application/json" });
-    res.end(JSON.stringify(body));
+// ---------- Messages de l'extension ----------
+// Protocole de Chrome : longueur sur 4 octets, puis le JSON. Seule l'extension Anicord
+// peut ouvrir ce tuyau (allowed_origins dans le manifeste du programme).
+function reply(obj) {
+  const body = Buffer.from(JSON.stringify(obj));
+  const head = Buffer.alloc(4);
+  head.writeUInt32LE(body.length, 0);
+  process.stdout.write(Buffer.concat([head, body]));
+}
+
+function status() {
+  return {
+    discord: ready,
+    watching: current && current.title,
+    now: current && {
+      title: current.title,
+      season: current.season,
+      part: current.part,
+      final: current.final,
+      episode: current.episode,
+      paused: current.paused,
+      position: current.position + (current.paused ? 0 : (Date.now() - current.seen) / 1000),
+      duration: current.duration,
+      cover: current.cover
+    }
   };
-  if (req.method === "GET" && req.url === "/status") {
-    return done(200, {
-      discord: ready,
-      watching: current && current.title,
-      now: current && {
-        title: current.title,
-        season: current.season,
-        part: current.part,
-        final: current.final,
-        episode: current.episode,
-        paused: current.paused,
-        position: current.position + (current.paused ? 0 : (Date.now() - current.seen) / 1000),
-        duration: current.duration,
-        cover: current.cover
-      }
-    });
+}
+
+let inbox = Buffer.alloc(0);
+process.stdin.on("data", (chunk) => {
+  inbox = Buffer.concat([inbox, chunk]);
+  while (inbox.length >= 4) {
+    const len = inbox.readUInt32LE(0);
+    if (inbox.length < 4 + len) break;
+    let m = null;
+    try { m = JSON.parse(inbox.subarray(4, 4 + len).toString()); } catch {}
+    inbox = inbox.subarray(4 + len);
+    if (!m || typeof m !== "object") continue;
+    if (m.type === "update") update(m);
+    else if (m.type === "stop") stop(m);
+    else if (m.type === "status") reply({ id: m.id, ...status() });
   }
-  // Bloque les sites web qui essaieraient d'écrire ton statut.
-  if (req.method !== "POST" || !/^chrome-extension:\/\//.test(req.headers.origin || "")) return done(403);
-  let raw = "";
-  req.setEncoding("utf8");
-  req.on("data", (c) => { raw += c; if (raw.length > 10_000) req.destroy(); });
-  req.on("end", () => {
-    let m;
-    try { m = JSON.parse(raw); } catch { return done(400); }
-    if (!m || typeof m !== "object") return done(400);
-    if (req.url === "/update") update(m);
-    else if (req.url === "/stop") stop(m);
-    else return done(404);
-    done(200);
-  });
 });
-server.on("error", (e) => {
-  console.error(e.code === "EADDRINUSE" ? "Le programme tourne déjà." : e.message);
-  process.exit(1);
-});
-server.listen(PORT, "127.0.0.1", () => {
-  console.log("Programme lancé. Laisse cette fenêtre ouverte.");
-  connect();
-});
+
+connect();

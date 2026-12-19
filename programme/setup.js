@@ -129,7 +129,6 @@ async function main() {
 
 if (process.argv.some((a) => a.startsWith("chrome-extension://"))) {
   // Lancé par Chrome : on fait tourner le programme, qui ne dépend que de modules intégrés à Node.
-  process.argv.push("--native");
   new Function("require", "__dirname", text("index.js"))(require, DIR);
 } else {
   main();

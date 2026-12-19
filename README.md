@@ -162,6 +162,12 @@ programme/
   config.json       Application ID Discord
 ```
 
+**Lancer les tests** (lecture des titres, et échange Chrome → programme → Discord avec un faux Discord) :
+
+```
+node --test extension/parse.test.js programme/index.test.js
+```
+
 **Fabriquer l'installeur** (Windows, Node 20.12 ou plus) :
 
 ```
