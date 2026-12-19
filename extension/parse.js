@@ -1,0 +1,92 @@
+// Déduit titre / saison / épisode à partir des infos de la page.
+(function (root) {
+  const PRE = "(?:^|[\\s|\\-–—(\\[,:•·])";
+  const SEASON = new RegExp(PRE + "(?:saison|season|s)\\s*(\\d{1,2})(?=$|[\\s|\\-–—)\\],:•·]|e\\d)", "i");
+  const EPISODE = new RegExp(PRE + "(?:s\\d{1,2}\\s*)?(?:[ée]pisode|ep|e)\\.?\\s*(\\d{1,4}(?:\\.\\d)?)(?=$|[\\s|\\-–—)\\],:•·])", "i");
+
+  function clean(text) {
+    return String(text || "")
+      .replace(/\s+/g, " ")
+      .replace(/\s[-|–—]\s*(?:watch|regarder|voir)\s+(?:on|sur)\s.*$/i, "")
+      .replace(/^\s*(?:watch|regarder|voir)\s+/i, "")
+      .replace(/(?:^|\s)(?:vostfr|vost|vf|english (?:sub|dub)(?:bed)?|en streaming|streaming|gratuit)(?=$|[\s|,-])/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function trimSep(text) {
+    return text.replace(/^[\s|\-–—:,•·)\]]+|[\s|\-–—:,•·(\[]+$/g, "").trim();
+  }
+
+  function parseText(raw) {
+    const text = clean(raw);
+    const s = text.match(SEASON);
+    const e = text.match(EPISODE);
+    const cuts = [s, e].filter(Boolean).map((m) => m.index);
+    let title;
+    if (cuts.length) {
+      title = trimSep(text.slice(0, Math.min(...cuts)));
+      if (!title) {
+        // Forme « Épisode 5 - Naruto | Site »
+        const end = Math.max(...[s, e].filter(Boolean).map((m) => m.index + m[0].length));
+        title = trimSep(trimSep(text.slice(end)).split(/\s[|\-–—]\s/)[0]);
+      }
+    } else {
+      title = trimSep(text.split(/\s[|\-–—]\s/)[0]);
+    }
+    return { title, season: s ? Number(s[1]) : null, episode: e ? Number(e[1]) : null };
+  }
+
+  function num(v) {
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  // Cherche un TVEpisode / Movie dans les données structurées (JSON-LD).
+  function fromJsonLd(node, depth = 0) {
+    if (!node || typeof node !== "object" || depth > 6) return null;
+    if (Array.isArray(node)) {
+      for (const n of node) {
+        const r = fromJsonLd(n, depth + 1);
+        if (r) return r;
+      }
+      return null;
+    }
+    const types = [].concat(node["@type"] || []);
+    if (types.includes("TVEpisode") || types.includes("Episode")) {
+      const series = node.partOfSeries || (node.partOfSeason && node.partOfSeason.partOfSeries);
+      if (series && series.name) {
+        return {
+          title: clean(series.name),
+          season: num(node.partOfSeason && node.partOfSeason.seasonNumber),
+          episode: num(node.episodeNumber)
+        };
+      }
+    }
+    if (types.includes("Movie") && node.name) {
+      return { title: clean(node.name), season: null, episode: null };
+    }
+    return fromJsonLd(node["@graph"], depth + 1);
+  }
+
+  function parsePage({ jsonLd = [], docTitle = "", ogTitle = "", h1 = "" }) {
+    for (const block of jsonLd) {
+      const r = fromJsonLd(block);
+      if (r && r.title) return r;
+    }
+    const all = [docTitle, ogTitle, h1].filter(Boolean).map(parseText);
+    const best = all.find((r) => r.title && r.episode !== null) || all.find((r) => r.title);
+    if (!best) return { title: "", season: null, episode: null };
+    const withEp = all.find((r) => r.episode !== null);
+    const withSeason = all.find((r) => r.season !== null);
+    return {
+      title: best.title,
+      season: best.season ?? (withSeason ? withSeason.season : null),
+      episode: best.episode ?? (withEp ? withEp.episode : null)
+    };
+  }
+
+  const api = { parsePage, parseText };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.AnimeParse = api;
+})(globalThis);

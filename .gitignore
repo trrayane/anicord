@@ -1,0 +1,6 @@
+# Créés par installer.bat : contiennent le chemin de ton PC
+programme/lanceur.bat
+programme/lanceur.sh
+programme/com.*.json
+
+node_modules/

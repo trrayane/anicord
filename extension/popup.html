@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: dark; --line: #2b2b2e; --soft: #a3a3a8; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { width: 320px; margin: 0; background: #000; color: #fff; font: 14px/1.4 system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  header img { width: 44px; height: 44px; }
+  h1 { margin: 0; font-size: 15px; font-weight: 700; }
+  #status { margin: 0; color: var(--soft); font-size: 13px; }
+  #status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--dot, #6b6b70); }
+  #status.ok { --dot: #3ba55d; }
+  #status.warn { --dot: #f0a020; }
+  #status.bad { --dot: #ed4245; }
+  section { padding: 14px 16px; border-top: 1px solid var(--line); }
+  #now { display: flex; gap: 14px; }
+  #cover { width: 76px; height: 108px; object-fit: cover; border-radius: 6px; background: #1a1a1c; flex: none; }
+  .info { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+  #now-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  #now-ep { margin: 4px 0 0; color: var(--soft); }
+  .bar { margin-top: auto; height: 4px; border-radius: 2px; background: #333337; overflow: hidden; }
+  #fill { height: 100%; width: 0; background: #fff; }
+  .times { display: flex; justify-content: space-between; margin-top: 4px; color: var(--soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+  #poster-error, #idle { margin: 0; color: var(--soft); }
+  .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+  .toggle b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+  .toggle span span { color: var(--soft); font-size: 13px; }
+  #enabled { appearance: none; flex: none; width: 40px; height: 22px; margin: 0; border-radius: 11px; background: #45454a; position: relative; cursor: pointer; transition: background .15s; }
+  #enabled::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  #enabled:checked { background: #fff; }
+  #enabled:checked::after { transform: translateX(18px); background: #000; }
+  summary { cursor: pointer; color: var(--soft); }
+  summary:hover { color: #fff; }
+  .fields { display: flex; gap: 10px; margin-top: 12px; }
+  .fields label { color: var(--soft); font-size: 13px; flex: 1; min-width: 0; }
+  .fields label:last-child { flex: 0 0 76px; }
+  .wide { display: block; margin-top: 12px; color: var(--soft); font-size: 13px; }
+  #fix input { width: 100%; margin-top: 4px; padding: 8px; font: inherit; font-size: 14px; color: #fff; background: #141416; border: 1px solid #45454a; border-radius: 6px; }
+  button { width: 100%; margin-top: 12px; padding: 9px; font: inherit; font-weight: 600; color: #000; background: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #dcdce0; }
+  :focus-visible { outline: 2px solid #8ab4ff; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icons/logo.png" alt="">
+    <div>
+      <h1>Anicord</h1>
+      <p id="status" role="status">Connexion…</p>
+    </div>
+  </header>
+
+  <section id="now" hidden>
+    <img id="cover" alt="" hidden>
+    <div class="info">
+      <p id="now-title"></p>
+      <p id="now-ep"></p>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="times"><span id="pos"></span><span id="dur"></span></div>
+    </div>
+  </section>
+  <section id="poster-box" hidden><p id="poster-error"></p></section>
+  <section id="idle-box" hidden><p id="idle">Lance un épisode pour l'afficher sur Discord.</p></section>
+
+  <section id="site-box" hidden>
+    <label class="toggle">
+      <span><b id="site"></b><span id="site-state"></span></span>
+      <input type="checkbox" id="enabled">
+    </label>
+  </section>
+
+  <section id="fix-box" hidden>
+    <details>
+      <summary>Corriger le titre, l'épisode ou le poster</summary>
+      <form id="fix">
+        <div class="fields">
+          <label>Titre<input type="text" id="title" maxlength="120"></label>
+          <label>Épisode<input type="number" id="episode" min="0" step="any"></label>
+        </div>
+        <label class="wide">Lien d'une autre image (facultatif)<input type="url" id="poster" maxlength="256" pattern="https://.*" placeholder="https://…"></label>
+        <button id="save">Enregistrer</button>
+      </form>
+    </details>
+  </section>
+  <script src="popup.js"></script>
+</body>
+</html>
