@@ -1,71 +1,108 @@
-<div align="center">
+<p align="center">
+  <img src="docs/banner.png" alt="Anicord : ce que tu regardes, en direct sur ton profil Discord" width="100%">
+</p>
 
-<img src="extension/icons/logo.png" alt="Logo Anicord" width="120">
+<p align="center">
+  <a href="https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe"><img src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger_pour_Windows-000000?style=for-the-badge&logo=windows&logoColor=white" alt="Télécharger pour Windows"></a>
+</p>
 
-# Anicord
+<p align="center">
+  <a href="https://github.com/trrayane/anicord/releases/latest"><img src="https://img.shields.io/github/v/release/trrayane/anicord?style=flat-square&color=000&label=version" alt="Version"></a>
+  <a href="https://github.com/trrayane/anicord/releases"><img src="https://img.shields.io/github/downloads/trrayane/anicord/total?style=flat-square&color=000&label=t%C3%A9l%C3%A9chargements" alt="Téléchargements"></a>
+  <img src="https://img.shields.io/badge/Chrome_·_Edge_·_Brave_·_Opera-000?style=flat-square&logo=googlechrome&logoColor=white" alt="Navigateurs">
+  <img src="https://img.shields.io/badge/Discord-Rich_Presence-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord Rich Presence">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-000?style=flat-square" alt="Licence MIT"></a>
+</p>
 
-**Affiche sur ton profil Discord l'anime, la série ou le film que tu regardes :**<br>
-**titre, saison, épisode, progression et poster.**
-
-[![Télécharger pour Windows](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Windows-000000?style=for-the-badge&logo=windows)](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe)
-
-![Chrome](https://img.shields.io/badge/Chrome-Edge%20%C2%B7%20Brave%20%C2%B7%20Opera-555?logo=googlechrome&logoColor=white)
-![Discord](https://img.shields.io/badge/Discord-Rich%20Presence-5865F2?logo=discord&logoColor=white)
-![Gratuit](https://img.shields.io/badge/gratuit-sans%20compte-2ea44f)
-
-</div>
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#fonctionnalités">Fonctionnalités</a> ·
+  <a href="#comment-ça-marche">Comment ça marche</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#développement">Développement</a>
+</p>
 
 ---
 
-## Aperçu
+**Anicord** affiche sur ton profil Discord l'anime, la série ou le film que tu regardes dans ton navigateur : le titre, la saison, l'épisode, la progression en direct et le poster. Tu lances un épisode et tes amis le voient. Il n'y a rien à lancer, rien à configurer, et aucun compte à créer.
 
 <table>
 <tr>
-<th>Sur ton profil Discord</th>
-<th>Dans Chrome</th>
+<td width="55%" align="center"><img src="docs/discord.png" alt="Activité Anicord sur un profil Discord"></td>
+<td width="45%" align="center"><img src="docs/popup.png" alt="Fenêtre de l'extension Anicord" width="300"></td>
 </tr>
 <tr>
-<td align="center"><img src="docs/discord.png" alt="Activité Anicord sur un profil Discord" width="380"></td>
-<td align="center"><img src="docs/popup.png" alt="Fenêtre de l'extension Anicord" width="320"></td>
-</tr>
-<tr>
-<td>Tes amis voient ce que tu regardes, l'épisode, le temps écoulé et le poster.</td>
-<td>Un clic sur Mahoraga montre ce qui est envoyé, et permet d'activer un site ou de corriger un titre.</td>
+<td align="center"><sub><b>Sur ton profil Discord</b> : titre propre, saison, épisode, temps et poster, avec Mahoraga ▶ / ⏸ dans le coin.</sub></td>
+<td align="center"><sub><b>Dans Chrome</b> : ce qui est envoyé, l'activation par site et les corrections.</sub></td>
 </tr>
 </table>
 
 ## Fonctionnalités
 
-- 🎬 **Titre, saison et épisode** détectés automatiquement sur la page.
-- 🖼️ **Le bon poster**, trouvé tout seul pour les animes, les films et les séries.
-- ⏱️ **Barre de progression** en direct sur Discord, avec « En pause » quand tu mets pause.
-- ⚡ **Rien à lancer** : Chrome démarre Anicord quand tu regardes, et l'arrête quand tu le fermes.
-- 🔒 **Respect de la vie privée** : rien n'est envoyé pour les sites que tu n'as pas activés.
-- ✏️ **Correction à la main** du titre, de l'épisode ou du poster, si un site les écrit mal.
-- 🪶 **Léger** : environ 50 Mo de mémoire, presque rien en processeur.
+| | |
+|---|---|
+| **Détection automatique** | Titre, saison et épisode lus sur la page, y compris dans les lecteurs intégrés. |
+| **Titres propres** | « Shingeki no Kyojin The Final Season Part 2 » devient **Shingeki no Kyojin** · *Saison finale · Partie 2 · Épisode 9*. |
+| **Le bon poster** | Cherché dans 5 sources, avec une vérification du titre pour ne jamais afficher celui d'un autre anime. |
+| **Progression en direct** | Barre de temps sur Discord, pastille ▶ / ⏸ et « En pause » quand tu t'arrêtes. |
+| **Zéro manipulation** | Chrome démarre Anicord quand tu regardes et l'arrête quand tu le fermes. |
+| **Site par site** | Crunchyroll et ADN sont activés par défaut. Les autres sites s'activent d'un clic, et rien n'est envoyé pour les sites désactivés. |
+| **Corrections manuelles** | Titre, épisode ou poster, retenus pour la suite. |
+| **Léger** | Environ 50 Mo de mémoire, presque aucun processeur. Aucune dépendance à installer. |
 
-## Installation (Windows)
+## Installation
 
-1. **Télécharge [`anicord-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe)** (environ 85 Mo, icône Mahoraga) et double-clique dessus. Pas besoin d'installer Node.js.
-   > Windows peut afficher « Windows a protégé votre ordinateur » : le fichier n'est pas signé. Clique sur **Informations complémentaires → Exécuter quand même**.
-   >
-   > **Vérifier que le fichier est authentique** : télécharge-le uniquement depuis les [Releases](https://github.com/trrayane/anicord/releases). Dans PowerShell, `Get-FileHash anicord-setup.exe` doit donner exactement l'empreinte SHA-256 écrite dans la Release.
-2. L'installeur copie Anicord dans `%LOCALAPPDATA%\Anicord`, l'inscrit dans Chrome et Edge, et l'ajoute aux **Applications installées** de Windows. Il ouvre ensuite le dossier de l'extension, dont le chemin est déjà copié.
-3. Dans Chrome, ouvre `chrome://extensions` et active **Developer mode** (en haut à droite).
-4. Clique sur **Load unpacked**, colle le chemin avec **Ctrl + V** dans la barre du haut, puis **Select Folder**.
-5. Clique sur la pièce de puzzle 🧩 puis sur l'épingle 📌 à côté d'Anicord pour garder l'icône visible.
+> **Il te faut** Windows 10 ou 11, Chrome (ou Edge, Brave, Opera) et l'**appli** Discord.
 
-Ouvre l'**appli Discord**, lance un épisode : c'est tout. ✨
+**1. Installe Anicord**
+
+Télécharge **[`anicord-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe)** et double-clique dessus. L'installeur copie Anicord dans `%LOCALAPPDATA%\Anicord`, l'inscrit dans Chrome et Edge, l'ajoute aux *Applications installées* de Windows, puis ouvre le dossier de l'extension, dont le chemin est déjà copié.
+
+> [!NOTE]
+> Le fichier n'est pas signé, donc Windows peut afficher « Windows a protégé votre ordinateur ». Clique sur **Informations complémentaires → Exécuter quand même**.
+
+**2. Ajoute l'extension à Chrome**
+
+1. Ouvre `chrome://extensions` et active **Developer mode** (en haut à droite).
+2. Clique sur **Load unpacked**, fais **Ctrl + V** dans la barre du haut, puis **Select Folder**.
+3. Pièce de puzzle 🧩 → épingle 📌 à côté d'Anicord, pour garder l'icône visible.
+
+**3. Regarde**
+
+Ouvre l'appli Discord et lance un épisode. Ton profil se met à jour en quelques secondes.
+
+<details>
+<summary><b>Vérifier que le fichier est authentique</b></summary>
+<br>
+
+Télécharge Anicord uniquement depuis les [Releases](https://github.com/trrayane/anicord/releases) de ce dépôt. Chaque Release indique l'empreinte **SHA-256** de l'installeur. Dans PowerShell :
+
+```powershell
+Get-FileHash .\anicord-setup.exe
+```
+
+Le résultat doit être exactement celui de la Release. S'il est différent, ne lance pas le fichier.
+
+</details>
 
 <details>
 <summary><b>Installation manuelle (Mac, Linux, ou sans le .exe)</b></summary>
+<br>
 
 1. Installe [Node.js](https://nodejs.org) (version LTS).
 2. Télécharge ce dépôt (**Code → Download ZIP**) et dézippe-le à un endroit définitif.
 3. Windows : double-clique sur `programme/installer.bat`. Mac / Linux : `node programme/install.js`.
-4. Charge le dossier `extension` dans Chrome comme ci-dessus (étapes 3 à 5).
+4. Charge le dossier `extension` dans Chrome comme à l'étape 2.
 
 Si tu déplaces le dossier, relance l'installation.
+
+</details>
+
+<details>
+<summary><b>Mettre à jour</b></summary>
+<br>
+
+Télécharge le nouvel `anicord-setup.exe`, lance-le et choisis **1 = Réinstaller**. Ensuite, clique sur ↻ sous Anicord dans `chrome://extensions`.
 
 </details>
 
@@ -74,113 +111,144 @@ Si tu déplaces le dossier, relance l'installation.
 | Je veux… | Comment |
 |---|---|
 | Regarder sur **Crunchyroll** ou **ADN** | Rien à faire, ils sont activés par défaut. |
-| Activer **un autre site** | Clique sur l'icône Anicord et allume l'interrupteur du site. |
+| Activer **un autre site** | Icône Anicord → allume l'interrupteur du site. |
+| **Ne plus rien afficher** pour un site | Éteins son interrupteur. |
 | Corriger un **titre** ou un **épisode** | Icône Anicord → **Corriger le titre, l'épisode ou le poster**. |
-| Mettre **mon propre poster** | Même menu : colle le lien d'une image (clic droit sur l'image → *Copier l'adresse de l'image*). |
-| **Ne plus afficher** un site | Éteins son interrupteur dans la fenêtre. |
+| Choisir **mon propre poster** | Même menu : colle le lien `https://` d'une image (clic droit sur l'image → *Copier l'adresse de l'image*). |
 
 Un titre ou un poster corrigé est retenu pour toujours. Un épisode corrigé vaut pour la page en cours, jusqu'à la fermeture du navigateur.
 
 ## Comment ça marche
 
-Une extension de navigateur ne peut pas parler à l'appli Discord. Anicord a donc deux parties :
+Une extension de navigateur ne peut pas parler directement à l'appli Discord. Anicord est donc fait de deux parties qui communiquent par un canal privé ouvert par Chrome :
 
 ```mermaid
 flowchart LR
-    A[Site de streaming] -->|titre, épisode, temps| B[Extension Chrome]
-    B -->|lien ouvert par Chrome| C[Programme Anicord<br>sur ton PC]
+    A[Site de streaming] -->|titre · épisode · temps| B[Extension Chrome]
+    B -->|canal privé de Chrome| C[Programme Anicord]
     C -->|Rich Presence| D[Appli Discord]
     D --> E[Ton profil]
 ```
 
-1. **L'extension** repère la vidéo sur la page. Elle lit le titre, la saison, l'épisode, la position, et si c'est en lecture ou en pause.
-2. Elle cherche le **poster** dans plusieurs sources, l'une après l'autre :
+1. **L'extension** repère la vidéo, lit le titre, la saison, l'épisode et la position, et sait si c'est en lecture ou en pause.
+2. Elle cherche le **poster** source par source, en vérifiant chaque fois que le titre correspond :
 
-   | Source | Pour |
+   | Source | Utilisée pour |
    |---|---|
-   | AniList, Jikan (MyAnimeList), Kitsu | les animes et les films d'animation |
-   | TVMaze | les séries |
-   | Wikipédia | les films |
+   | AniList · Jikan (MyAnimeList) · Kitsu | animes et films d'animation |
+   | TVMaze | séries |
+   | Wikipédia | films |
 
-   Elle vérifie que le titre trouvé correspond bien, pour ne pas afficher le poster d'un autre anime au nom proche.
-3. **Le programme Anicord**, lancé par Chrome, transmet le tout à Discord.
+3. **Le programme Anicord**, lancé par Chrome, transmet le tout à Discord. Il s'arrête tout seul quand tu fermes le navigateur.
 
-## Si rien ne s'affiche
+## Sécurité et vie privée
+
+- **Aucun port ouvert.** L'extension et le programme communiquent par le canal natif de Chrome, et seule l'extension Anicord y a accès.
+- **Les sites ne contrôlent pas ton profil.** Le poster vient toujours des sources ci-dessus, jamais de la page. Les réglages ne s'acceptent que depuis la fenêtre d'Anicord.
+- **Rien n'est envoyé** pour les sites que tu n'as pas activés. Pour ceux que tu actives, seul le **titre** part vers Discord et vers les sources de posters.
+- **Aucun compte, aucune publicité, aucune statistique.** Tout tourne sur ton PC.
+- **Build vérifiable** : les outils de fabrication ont des versions figées, et chaque installeur publié est accompagné de son empreinte SHA-256.
+
+## FAQ
 
 <details>
-<summary><b>Le profil Discord ne montre rien</b></summary>
+<summary><b>Rien ne s'affiche sur mon profil</b></summary>
+<br>
 
-- Il faut l'**appli** Discord sur le même PC, pas Discord dans le navigateur ni sur téléphone.
-- Dans Discord : **Paramètres → Confidentialité de l'activité → Partager mon activité** doit être activé.
-- Les vidéos de moins de 3 minutes sont ignorées (pubs, bandes-annonces).
-- Recharge la page d'anime après avoir installé ou mis à jour l'extension.
+- Il faut l'**appli** Discord sur le même PC : pas Discord dans le navigateur ni sur téléphone.
+- Dans Discord : **Paramètres → Confidentialité des activités → Partager mon activité** doit être activé.
+- Les vidéos de moins de 3 minutes sont ignorées (publicités, bandes-annonces).
+- Recharge la page de l'épisode après avoir installé ou mis à jour l'extension.
 
 </details>
 
 <details>
 <summary><b>Le point est rouge ou orange dans la fenêtre</b></summary>
+<br>
 
-- 🔴 **Rouge** : le programme n'est pas installé. Relance `anicord-setup.exe` (ou `installer.bat`), puis redémarre Chrome.
-- 🟠 **Orange** : Discord n'est pas ouvert. Lance l'appli Discord. Anicord se reconnecte tout seul en 10 secondes environ.
+- 🔴 **Rouge** : le programme n'est pas installé. Relance `anicord-setup.exe`, puis redémarre Chrome.
+- 🟠 **Orange** : Discord n'est pas ouvert. Lance l'appli Discord : Anicord se reconnecte tout seul en 10 secondes environ.
 
 </details>
 
 <details>
 <summary><b>Le poster n'est pas le bon</b></summary>
+<br>
 
-Quand une série porte le même nom qu'un anime, Anicord peut confondre les deux. Ouvre la fenêtre Anicord → **Corriger le titre, l'épisode ou le poster**, et colle le lien de la bonne image. Elle est gardée pour ce titre.
+Quand une série porte exactement le même nom qu'un anime, les deux peuvent être confondus. Ouvre Anicord → **Corriger le titre, l'épisode ou le poster** et colle le lien de la bonne image : il est gardé pour ce titre.
 
-Si la fenêtre affiche « Poster introuvable (…) », la raison est écrite entre parenthèses, et Discord montre l'icône Anicord à la place. Anicord n'utilise jamais l'image de la page : un site ne peut pas choisir ce qui s'affiche sur ton profil.
+Si la fenêtre affiche « Poster introuvable (…) », la raison est entre parenthèses, et Discord montre l'icône Anicord à la place.
+
+</details>
+
+<details>
+<summary><b>Mes amis doivent-ils installer quelque chose pour voir mon activité ?</b></summary>
+<br>
+
+Non. Seule la personne qui regarde installe Anicord. Tout le monde voit l'activité sur son profil.
+
+</details>
+
+<details>
+<summary><b>Ça marche sur Mac, Linux, Firefox ou téléphone ?</b></summary>
+<br>
+
+Mac et Linux : oui, avec l'installation manuelle (moins testée que Windows). Firefox et téléphone : pas encore, voir la feuille de route.
 
 </details>
 
 ## Désinstaller
 
 1. **Paramètres Windows → Applications → Applications installées → Anicord → ⋯ → Désinstaller.**
-   (Ou relance `anicord-setup.exe` et choisis **2**. Installation manuelle : `programme/desinstaller.bat`.)
+   Tu peux aussi relancer `anicord-setup.exe` et choisir **2**. Installation manuelle : `programme/desinstaller.bat`.
 2. Dans `chrome://extensions`, clique sur **Remove** sous Anicord.
 
-## Vie privée
+## Feuille de route
 
-- Rien n'est envoyé pour les sites que tu n'as pas activés.
-- Le **titre** de ce que tu regardes est envoyé à Discord, et aux sources de posters (AniList, Jikan, Kitsu, TVMaze, Wikipédia) pour trouver l'image.
-- Aucun compte, aucune publicité, aucune statistique. Tout tourne sur ton PC.
+- [x] Installeur Windows en un fichier
+- [x] Posters pour animes, films et séries
+- [x] Titres de saison propres et pastille ▶ / ⏸
+- [x] Communication sans serveur local
+- [ ] Mode privé : regarder sans rien afficher
+- [ ] Alerte de nouvelle version dans la fenêtre
+- [ ] « Épisode 9 / 12 » et bouton « Voir sur AniList »
+- [ ] Synchronisation de la liste AniList
+- [ ] Firefox
+- [ ] Chrome Web Store
 
-## Pour les développeurs
+## Développement
 
 ```
-extension/          Extension Chrome (Manifest V3)
-  content.js        repère la vidéo dans la page et les lecteurs intégrés
-  parse.js          déduit titre / saison / épisode
-  posters.js        cherche le poster et vérifie le titre
-  background.js     relie la page, la fenêtre et le programme
-  popup.html/js     la fenêtre de l'extension
+extension/              Extension Chrome (Manifest V3)
+├─ content.js           repère la vidéo dans la page et les lecteurs intégrés
+├─ parse.js             déduit titre, saison, partie et épisode
+├─ posters.js           cherche le poster et vérifie le titre
+├─ background.js        relie la page, la fenêtre et le programme
+└─ popup.html / .js     la fenêtre de l'extension
 programme/
-  index.js          parle à Discord (aucune dépendance, Node 18+)
-  setup.js          installeur Windows (devient anicord-setup.exe)
-  build-exe.js      fabrique dist/anicord-setup.exe
-  install.js        installation manuelle (Windows, Mac, Linux)
-  config.json       Application ID Discord
+├─ index.js             parle à Discord (Node 18+, aucune dépendance)
+├─ setup.js             installeur Windows, compilé en anicord-setup.exe
+├─ build-exe.js         fabrique dist/anicord-setup.exe
+├─ install.js           installation manuelle (Windows, Mac, Linux)
+└─ config.json          Application ID Discord
 ```
 
-**Lancer les tests** (lecture des titres, et échange Chrome → programme → Discord avec un faux Discord) :
+**Tests** : lecture des titres, et échange complet Chrome → programme → Discord avec un faux Discord.
 
 ```
 node --test extension/parse.test.js programme/index.test.js
 ```
 
-**Fabriquer l'installeur** (Windows, Node 20.12 ou plus) :
+**Installeur** (Windows, Node 20.12+) : un seul `.exe` qui contient Node, le programme et l'extension, avec l'icône Mahoraga et son empreinte SHA-256.
 
 ```
 node programme/build-exe.js
 ```
 
-Le fichier `dist/anicord-setup.exe` contient Node, le programme et l'extension. Le build lui donne l'icône Mahoraga (faite à partir de `extension/icons`) et le nom « Anicord », visible dans le Gestionnaire des tâches. `postject` et `resedit-cli` sont téléchargés automatiquement par `npx`.
+**Publier une version** : change `version` dans `extension/manifest.json`, lance les tests et le build, puis crée une Release avec `dist/anicord-setup.exe` et l'empreinte de `dist/anicord-setup.exe.sha256`.
 
-Pour une nouvelle version : change `version` dans `extension/manifest.json`, relance le build, puis publie le `.exe` dans une nouvelle **Release** du dépôt.
-
-**Utiliser ta propre application Discord** : crée-la sur le [portail développeur](https://discord.com/developers/applications) et mets son *Application ID* dans `programme/config.json`. Le nom de l'application est celui affiché sur Discord.
+**Ta propre application Discord** : crée-la sur le [portail développeur](https://discord.com/developers/applications), puis mets son *Application ID* dans `programme/config.json`. Son nom est celui affiché après « Regarde ».
 
 ## Licence
 
-Le code est sous licence [MIT](LICENSE) : tu peux l'utiliser, le modifier et le partager, en gardant la mention de l'auteur. Le logo Mahoraga (`extension/icons/`) n'est pas couvert par cette licence.
+Le code est sous licence [MIT](LICENSE). Le logo Mahoraga (`extension/icons/`) n'est pas couvert par cette licence.
