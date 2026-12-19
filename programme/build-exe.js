@@ -1,5 +1,5 @@
 // Fabrique dist/anicord-setup.exe (Windows) avec Node SEA : node programme/build-exe.js
-// Il faut Node 20.12+ sous Windows ; postject est téléchargé par npx.
+// Il faut Node 20.12+ sous Windows ; postject et resedit-cli sont téléchargés par npx.
 const fs = require("fs");
 const path = require("path");
 const { execFileSync, execSync } = require("child_process");
@@ -31,7 +31,30 @@ fs.writeFileSync(config, JSON.stringify({
 }, null, 2));
 
 execFileSync(process.execPath, ["--experimental-sea-config", config], { stdio: "inherit" });
+// Icône Mahoraga : un .ico n'est qu'un en-tête suivi des PNG de l'extension.
+const pngs = [16, 32, 48, 128].map((s) => [s, fs.readFileSync(path.join(ext, "icons", `icon${s}.png`))]);
+const head = Buffer.alloc(6 + 16 * pngs.length);
+head.writeUInt16LE(1, 2);
+head.writeUInt16LE(pngs.length, 4);
+let offset = head.length;
+pngs.forEach(([size, png], i) => {
+  const e = 6 + 16 * i;
+  head[e] = head[e + 1] = size;
+  head.writeUInt16LE(1, e + 4);
+  head.writeUInt16LE(32, e + 6);
+  head.writeUInt32LE(png.length, e + 8);
+  head.writeUInt32LE(offset, e + 12);
+  offset += png.length;
+});
+const ico = path.join(dist, "anicord.ico");
+fs.writeFileSync(ico, Buffer.concat([head, ...pngs.map(([, png]) => png)]));
+
 const exe = path.join(dist, "anicord-setup.exe");
+const version = JSON.parse(fs.readFileSync(path.join(ext, "manifest.json"), "utf8")).version + ".0";
 fs.copyFileSync(process.execPath, exe);
+// Avant postject : resedit réécrit les ressources du .exe.
+execSync(`npx --yes resedit-cli --ignore-signed "${exe}" "${exe}" --delete-allicon --icon 1,"${ico}"`
+  + ` --product-name Anicord --file-description Anicord --company-name trrayane --original-filename anicord.exe`
+  + ` --file-version ${version} --product-version ${version}`, { stdio: "inherit" });
 execSync(`npx --yes postject "${exe}" NODE_SEA_BLOB "${blob}" --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2`, { stdio: "inherit" });
 console.log("Prêt :", exe);
