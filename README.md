@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://anicord.vercel.app"><b>Site</b></a> ·
   <a href="#télécharger"><b>Télécharger</b></a> ·
   <a href="#ce-que-ça-change">Ce que ça change</a> ·
   <a href="#un-œil-sur-lextension">L'extension</a> ·
@@ -18,6 +19,8 @@
 </p>
 
 **Anicord** met sur ton profil Discord ce que tu regardes dans ton navigateur : l'anime, la série ou le film, avec la bonne saison, l'épisode, le temps qui défile et le vrai poster. Tu lances un épisode, tes amis le voient. Pas de compte, pas de réglage, rien à lancer à la main.
+
+**Site :** [anicord.vercel.app](https://anicord.vercel.app)
 
 > [!NOTE]
 > Anicord marche aujourd'hui sur **Windows** avec **Chrome, Edge, Brave ou Opera** et l'**appli** Discord. Mac et Linux passent par l'installation manuelle.
@@ -223,6 +226,7 @@ programme/
 ├─ build-exe.js         fabrique dist/anicord-setup.exe
 ├─ install.js           installation manuelle (Windows, Mac, Linux)
 └─ config.json          Application ID Discord
+site/                   la page anicord.vercel.app (HTML et CSS, sans build)
 ```
 
 ```
@@ -231,6 +235,8 @@ node programme/build-exe.js
 ```
 
 Pour publier : change `version` dans `extension/manifest.json`, lance les tests et le build, puis crée une Release avec `dist/anicord-setup.exe` et l'empreinte de `dist/anicord-setup.exe.sha256`.
+
+Pour mettre le site à jour : `cd site`, puis `vercel deploy --prod`.
 
 Pour utiliser ta propre application Discord : crée-la sur le [portail développeur](https://discord.com/developers/applications) et mets son *Application ID* dans `programme/config.json`. Son nom est celui affiché après « Regarde ».
 
