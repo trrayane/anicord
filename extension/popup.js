@@ -18,7 +18,7 @@ function setStatus(kind, text) {
 
 function renderNow() {
   const { app } = state;
-  if (!app) setStatus("bad", "Ouvre installer.bat, puis relance Chrome");
+  if (!app) setStatus("bad", "Lance anicord-setup.exe, puis relance Chrome");
   else if (!app.discord) setStatus("warn", "Ouvre l'appli Discord");
   else setStatus("ok", app.watching ? "Affiché sur Discord" : "Connecté à Discord");
 
@@ -90,6 +90,7 @@ $("fix").addEventListener("submit", async (e) => {
   setTimeout(() => { $("save").textContent = "Enregistrer"; }, 2500);
 });
 
+$("ver").textContent = "Anicord " + chrome.runtime.getManifest().version;
 refresh();
 setInterval(async () => {
   const s = await ask({ type: "state" });

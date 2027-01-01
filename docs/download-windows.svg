@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="96" viewBox="0 0 384 96">
+  <rect x="0.5" y="0.5" width="383" height="95" rx="20" fill="#0A0A0D" stroke="#FFFFFF" stroke-opacity=".16"/>
+  <path fill="#F4F4F5" d="M30 33.5 41 32v11H30zM43 31.7 58 29.5V43H43zM30 45h11v11l-11-1.5zM43 45h15v13.5L43 56.3z"/>
+  <text x="80" y="41" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#8A8A93">Télécharger pour</text>
+  <text x="80" y="66" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#F4F4F5">Windows</text>
+</svg>
