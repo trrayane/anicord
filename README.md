@@ -5,10 +5,10 @@
 <p align="center">
   <a href="https://anicord.vercel.app"><b>Site</b></a> ·
   <a href="#télécharger"><b>Télécharger</b></a> ·
-  <a href="#ce-que-ça-change">Ce que ça change</a> ·
-  <a href="#un-œil-sur-lextension">L'extension</a> ·
+  <a href="#nouveau--lappli-anicord">L'appli</a> ·
   <a href="#ta-première-activité">Premiers pas</a> ·
   <a href="#comment-cest-construit">Comment c'est construit</a> ·
+  <a href="#lextension-chrome">L'extension</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
@@ -18,12 +18,33 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-0a0a0d?style=flat-square" alt="Licence MIT"></a>
 </p>
 
-**Anicord** met sur ton profil Discord ce que tu regardes dans ton navigateur : l'anime, la série ou le film, avec la bonne saison, l'épisode, le temps qui défile et le vrai poster. Tu lances un épisode, tes amis le voient. Pas de compte, pas de réglage, rien à lancer à la main.
+**Anicord** met sur ton profil Discord ce que tu regardes : l'anime, la série ou le film, avec la bonne saison, l'épisode, le temps qui défile et le vrai poster. Tu lances un épisode, tes amis le voient. Pas de compte, pas de réglage, rien à lancer à la main.
 
 **Site :** [anicord.vercel.app](https://anicord.vercel.app)
 
 > [!NOTE]
-> Anicord marche aujourd'hui sur **Windows** avec **Chrome, Edge, Brave ou Opera** et l'**appli** Discord. Mac et Linux passent par l'installation manuelle.
+> **Nouveau en 2.0 : l'appli Anicord.** Un seul `.exe`, rien à mettre dans Chrome. Elle marche sur **Windows** avec n'importe quel navigateur et l'**appli** Discord. L'extension Chrome reste disponible.
+
+## Nouveau : l'appli Anicord
+
+<p align="center"><img src="docs/app.png" alt="L'appli Anicord : Vinland Saga, saison 2, épisode 12, affiché sur Discord" width="100%"></p>
+
+Tu installes, c'est tout. Anicord démarre avec Windows et attend près de l'horloge. Il trouve ce que tu regardes de deux façons :
+
+| | Dans ton navigateur | Dans Anicord (« Regarder ici ») |
+|---|---|---|
+| Comment | Chrome, Edge, Firefox, Brave… Windows sait quelle vidéo joue, Anicord lit son titre | Tu ouvres le site dans l'appli, Anicord lit la page et le lecteur |
+| Précision | Bonne, le titre est parfois à corriger | Titre, saison, épisode et poster toujours justes |
+| Sites | Tous, y compris Crunchyroll, ADN et Netflix | anime-sama, witanime, YouTube et les sites sans protection vidéo |
+
+- **Connexion à Discord :** rien à faire. Garde l'appli Discord ouverte, Anicord affiche le statut sur le compte connecté. Pas de mot de passe.
+- **En privé :** un interrupteur coupe l'affichage, et chaque site peut être caché.
+- **Corriger :** titre, saison, épisode ou poster, Anicord s'en souvient.
+- **Historique :** ce que tu as regardé, gardé sur ton PC.
+- **Sites arabes :** « الحلقة » et « الموسم » sont compris.
+
+> [!TIP]
+> Par défaut, seules les vidéos du navigateur avec un numéro d'épisode s'affichent, pour que tes vidéos YouTube ne finissent pas sur ton profil. Ça se change dans **Réglages**.
 
 ## Le problème
 
@@ -38,7 +59,42 @@ Discord sait afficher tes jeux, ta musique Spotify… mais pas ce que tu regarde
 
 **Anicord règle ça sans que tu aies à y penser.**
 
-## Ce que ça change
+## Ta première activité
+
+1. **Télécharge et lance** [`anicord-app-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-app-setup.exe).
+   Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires → Exécuter quand même** (le fichier n'est pas signé).
+2. **Ouvre l'appli Discord et lance un épisode**, dans ton navigateur ou dans **Regarder ici**. Ton profil change en quelques secondes.
+
+<details>
+<summary><b>Avec l'extension Chrome</b></summary>
+<br>
+
+1. **Télécharge et lance** [`anicord-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe). Il installe le programme et ouvre le dossier de l'extension, dont le chemin est déjà copié.
+   Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires → Exécuter quand même** (le fichier n'est pas signé).
+2. **Ajoute l'extension** : ouvre `chrome://extensions`, active **Developer mode** en haut à droite, clique sur **Load unpacked**, fais **Ctrl + V** dans la barre du haut puis **Select Folder**.
+3. **Épingle-la** : pièce de puzzle → épingle à côté d'Anicord.
+4. **Ouvre l'appli Discord et lance un épisode.** Ton profil change en quelques secondes.
+
+Crunchyroll et ADN sont activés d'office. Sur un autre site, clique sur l'icône Anicord et allume l'interrupteur du site.
+
+</details>
+
+## Ce qui marche, et ce qui pas encore
+
+| Marche | Pas encore |
+|---|---|
+| Animes, séries et films, dans n'importe quel lecteur vidéo | Firefox avec l'extension (l'appli, elle, le voit) |
+| Saisons, parties, « saison finale » et épisodes | Téléphone |
+| Posters AniList, Kitsu, Jikan, TVMaze, Wikipédia (EN et FR) | Chrome Web Store (installation en mode développeur pour l'instant) |
+| Lecture / pause et temps restant sur Discord | Mac et Linux pour l'appli |
+| Correction manuelle du titre, de l'épisode et du poster | Alerte de nouvelle version |
+| Installeur Windows qui se désinstalle proprement | Synchronisation avec ta liste AniList |
+
+## L'extension Chrome
+
+L'autre façon d'utiliser Anicord, pour ceux qui préfèrent : une extension Chrome et un petit programme. Elle s'installe en mode développeur.
+
+### Comment elle marche
 
 <p align="center"><img src="docs/how-it-works.png" alt="La page, l'extension, le programme, Discord" width="100%"></p>
 
@@ -57,7 +113,7 @@ Discord sait afficher tes jeux, ta musique Spotify… mais pas ce que tu regarde
 </tr>
 </table>
 
-## Un œil sur l'extension
+### Dans Chrome
 
 <table>
 <tr>
@@ -70,40 +126,20 @@ Discord sait afficher tes jeux, ta musique Spotify… mais pas ce que tu regarde
 </tr>
 </table>
 
-## Ta première activité
-
-1. **Télécharge et lance** [`anicord-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe). Il installe le programme et ouvre le dossier de l'extension, dont le chemin est déjà copié.
-   Si Windows affiche « Windows a protégé votre ordinateur » : **Informations complémentaires → Exécuter quand même** (le fichier n'est pas signé).
-2. **Ajoute l'extension** : ouvre `chrome://extensions`, active **Developer mode** en haut à droite, clique sur **Load unpacked**, fais **Ctrl + V** dans la barre du haut puis **Select Folder**.
-3. **Épingle-la** : pièce de puzzle → épingle à côté d'Anicord.
-4. **Ouvre l'appli Discord et lance un épisode.** Ton profil change en quelques secondes.
-
-Crunchyroll et ADN sont activés d'office. Sur un autre site, clique sur l'icône Anicord et allume l'interrupteur du site.
-
-## Ce qui marche, et ce qui pas encore
-
-| Marche | Pas encore |
-|---|---|
-| Animes, séries et films, dans n'importe quel lecteur vidéo | Firefox |
-| Saisons, parties, « saison finale » et épisodes | Téléphone |
-| Posters AniList, Kitsu, Jikan, TVMaze, Wikipédia (EN et FR) | Chrome Web Store (installation en mode développeur pour l'instant) |
-| Lecture / pause et temps restant sur Discord | Mode privé (regarder sans rien afficher) |
-| Correction manuelle du titre, de l'épisode et du poster | Alerte de nouvelle version |
-| Installeur Windows qui se désinstalle proprement | Synchronisation avec ta liste AniList |
-
 ## Comment c'est construit
 
-Une extension ne peut pas parler directement à l'appli Discord. Anicord a donc deux morceaux, reliés par le canal privé que Chrome ouvre entre une extension et un programme installé :
+L'appli trouve la vidéo de deux façons, puis parle à Discord par son canal local :
 
 ```mermaid
 flowchart LR
-    A[Page vidéo] -->|titre · épisode · temps| B[Extension Chrome]
-    B -->|canal natif de Chrome| C[Programme Anicord]
+    A[Vidéo dans ton navigateur] -->|Windows : titre · temps| C[Appli Anicord]
+    B[Page dans « Regarder ici »] -->|titre · épisode · temps| C
     C -->|Rich Presence| D[Appli Discord]
 ```
 
 | Morceau | Technique |
 |---|---|
+| Appli | Electron, interface en HTML / CSS / JS sans framework, lecture des médias Windows en PowerShell |
 | Extension | Chrome Manifest V3, JavaScript sans dépendance |
 | Posters | AniList · Jikan (MyAnimeList) · Kitsu pour l'animation, TVMaze pour les séries, Wikipédia EN/FR pour les films, avec vérification du titre et de la saison |
 | Programme | Node.js, aucune dépendance, parle à Discord par son canal local |
@@ -114,13 +150,15 @@ flowchart LR
 <p>
   <img src="extension/icons/icon128.png" alt="" width="64" align="left">
   <b>Anicord pour Windows</b><br>
-  Windows 10 ou 11 · Chrome, Edge, Brave ou Opera · appli Discord
+  Windows 10 ou 11 · n'importe quel navigateur · appli Discord
 </p>
 <br clear="left">
 
 <p>
-  <a href="https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe"><img src="docs/download-windows.svg" alt="Télécharger pour Windows" width="300"></a>
+  <a href="https://github.com/trrayane/anicord/releases/latest/download/anicord-app-setup.exe"><img src="docs/download-windows.svg" alt="Télécharger pour Windows" width="300"></a>
 </p>
+
+Tu préfères l'extension Chrome ? [`anicord-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-setup.exe).
 
 <details>
 <summary><b>Vérifier que le fichier est authentique</b></summary>
@@ -129,7 +167,7 @@ flowchart LR
 Télécharge Anicord seulement depuis les [Releases](https://github.com/trrayane/anicord/releases) de ce dépôt. Chaque Release donne l'empreinte **SHA-256** de l'installeur. Dans PowerShell :
 
 ```powershell
-Get-FileHash .\anicord-setup.exe
+Get-FileHash .\anicord-app-setup.exe
 ```
 
 Le résultat doit être exactement le même. Sinon, ne lance pas le fichier.
@@ -153,13 +191,19 @@ Si tu déplaces le dossier, relance l'installation.
 <summary><b>Mettre à jour</b></summary>
 <br>
 
-Télécharge le nouvel `anicord-setup.exe`, lance-le et choisis **1 = Réinstaller**. Puis clique sur ↻ sous Anicord dans `chrome://extensions`.
+**Appli :** télécharge le nouvel `anicord-app-setup.exe` et lance-le, il remplace l'ancienne version.
+
+**Extension :** télécharge le nouvel `anicord-setup.exe`, lance-le et choisis **1 = Réinstaller**. Puis clique sur ↻ sous Anicord dans `chrome://extensions`.
 
 </details>
 
 <details>
 <summary><b>Désinstaller</b></summary>
 <br>
+
+**Appli :** **Paramètres Windows → Applications → Applications installées → Anicord → Désinstaller**.
+
+**Extension :**
 
 1. **Paramètres Windows → Applications → Applications installées → Anicord → Désinstaller**, ou relance `anicord-setup.exe` et choisis **2**. Installation manuelle : `programme/desinstaller.bat`.
 2. Dans `chrome://extensions`, clique sur **Remove** sous Anicord.
@@ -226,12 +270,20 @@ programme/
 ├─ build-exe.js         fabrique dist/anicord-setup.exe
 ├─ install.js           installation manuelle (Windows, Mac, Linux)
 └─ config.json          Application ID Discord
+app/                    l'appli Windows (Electron)
+├─ main.js              fenêtres, onglets « Regarder ici », réglages, historique
+├─ media.ps1            lit la vidéo qui joue dans le navigateur (Windows)
+├─ watch.cjs            repère la vidéo et le titre dans les pages de l'appli
+├─ discord.js           parle à Discord
+└─ ui/                  l'interface (HTML, CSS, JS sans framework)
 site/                   la page anicord.vercel.app (HTML et CSS, sans build)
 ```
 
 ```
 node --test extension/parse.test.js extension/posters.test.mjs programme/index.test.js
 node programme/build-exe.js
+cd app && npm install && npm start      # lancer l'appli
+cd app && npm run dist                  # fabriquer app/dist/Anicord Setup x.y.z.exe
 ```
 
 Pour publier : change `version` dans `extension/manifest.json`, lance les tests et le build, puis crée une Release avec `dist/anicord-setup.exe` et l'empreinte de `dist/anicord-setup.exe.sha256`.

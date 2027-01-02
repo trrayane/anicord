@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="app.css"><style>
+html,body{background:transparent}
+.mini{margin:4px;height:calc(100% - 8px);border-radius:16px;background:#0a0a0d;border:1px solid var(--glass);padding:14px;overflow:hidden;display:flex;flex-direction:column}
+.hero{position:relative;display:flex;gap:14px;margin:14px 0 12px;isolation:isolate;min-height:132px}
+.hero .bd{position:absolute;inset:-70px -14px -14px;background:center/cover;filter:blur(36px) brightness(.45);z-index:-1}
+.hero .cv{width:92px;height:132px;border-radius:10px;background:#1a1c28 url(../shared/icon.png) center/40px no-repeat;background-size:cover;flex:none;outline:1px solid var(--glass)}
+.hero .t{flex:1;display:flex;flex-direction:column;min-width:0}
+.hero .big{font:400 28px/1.05 var(--serif);overflow-wrap:anywhere}
+</style></head><body><div class="mini">
+ <div class="row" style="gap:9px;position:relative;z-index:1"><img src="../shared/icon.png" style="width:24px;height:24px;border-radius:6px" alt=""><b style="font-size:14px">Anicord</b><span class="chip off" id="chip" style="margin-left:auto">Rien sur Discord</span></div>
+ <div class="hero" id="hero"></div>
+ <div class="card" style="padding:12px 14px;display:flex;align-items:center;justify-content:space-between;background:#111116;margin-top:auto"><div><b style="font-size:13px">Afficher sur Discord</b><div style="color:#8a8a93;font-size:11.5px" id="from"></div></div><i class="sw" id="show"></i></div>
+ <div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost" style="flex:1" id="fix">Corriger</button><button class="btn" style="flex:1" id="open">Ouvrir Anicord</button></div>
+</div>
+<script src="mini.js"></script></body></html>

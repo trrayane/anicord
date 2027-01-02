@@ -1,8 +1,8 @@
 // Déduit titre / saison / épisode à partir des infos de la page.
 (function (root) {
   const PRE = "(?:^|[\\s|\\-–—(\\[,:•·])";
-  const SEASON = new RegExp(PRE + "(?:saison|season|s)\\s*(\\d{1,2})(?=$|[\\s|\\-–—)\\],:•·]|e\\d)", "i");
-  const EPISODE = new RegExp(PRE + "(?:s\\d{1,2}\\s*)?(?:[ée]pisode|ep|e)\\.?\\s*(\\d{1,4}(?:\\.\\d)?)(?=$|[\\s|\\-–—)\\],:•·])", "i");
+  const SEASON = new RegExp(PRE + "(?:saison|season|الموسم|موسم|s)\\s*(\\d{1,2})(?=$|[\\s|\\-–—)\\],:•·]|e\\d)", "i");
+  const EPISODE = new RegExp(PRE + "(?:s\\d{1,2}\\s*)?(?:[ée]pisode|الحلقة|حلقة|ep|e)\\.?\\s*(\\d{1,4}(?:\\.\\d)?)(?=$|[\\s|\\-–—)\\],:•·])", "i");
 
   function clean(text) {
     return String(text || "")
@@ -11,6 +11,8 @@
       .replace(/^\s*(?:watch|regarder|voir|film)\s+/i, "")
       // Mots des sites de streaming, qui empêchent de trouver le poster.
       .replace(/(?:^|\s)(?:vostfr|vost|vff|vfq|vf|truefrench|english (?:sub|dub)(?:bed)?|en streaming|streaming|gratuit|film complet|en entier|u?hd|fhd|4k|\d{3,4}p)(?=$|[\s|,-])/gi, " ")
+      // Sites arabes : « انمي X الحلقة 5 مترجمة اون لاين »
+      .replace(/(?:^|\s)(?:و?مشاهدة|و?تحميل|أنمي|انمي|مترجمة|مترجم|أون لاين|اون لاين|اونلاين)(?=$|[\s|,-])/g, " ")
       .replace(/\s+complet\s*$/i, "")
       .replace(/\s+/g, " ")
       .trim();
