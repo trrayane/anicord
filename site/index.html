@@ -158,8 +158,9 @@ h2.heading{text-align:center;text-wrap:balance;font:400 42px/45px var(--serif);l
 @media (min-width:48rem){.s1{padding-top:96px}.s2{padding-top:128px}.s3{padding-top:128px;padding-bottom:96px}}
 @media (min-width:64rem){.s1{padding-top:110px}.s2{padding-top:131px}.s3{padding-top:112px;padding-bottom:80px}}
 
-.apps{display:grid;gap:28px;margin-top:56px}@media (min-width:48rem){.apps{grid-template-columns:1fr 1fr}}@media (min-width:64rem){.apps{grid-template-columns:repeat(4,1fr);gap:24px}}
-.apg img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.apg figcaption{margin-top:14px;color:var(--muted,#a2a5b7);font-size:14px;line-height:1.45}.apg figcaption b{display:block;color:#eeeeef;font:400 22px/1.2 var(--serif);margin-bottom:4px}
+.appshot{margin:28px -8px 0;border:1px solid var(--border);border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -20px 60px -30px #3d63ff66}
+.appshot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+.c-big .appshot{flex:1;min-height:0}.c-big .appshot img{height:100%;aspect-ratio:auto}
 .split{margin-top:56px;display:flex;flex-direction:column;gap:56px}
 .split ol{display:flex;flex-direction:column;gap:56px}
 @media (min-width:48rem){.split{margin-top:48px;gap:48px}.split ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}}
@@ -337,12 +338,6 @@ footer .get-inner{padding:68px 0 0}
       </ol>
       <div class="frame glow"><img src="assets/app.jpg" alt="L'appli Anicord : Vinland Saga, saison 2, épisode 12, affiché sur Discord" style="display:block;width:100%;height:auto"></div>
     </div>
-    <div class="apps">
-      <figure class="apg"><div class="frame glow"><img src="assets/app-here.jpg" alt="Regarder ici" loading="lazy"></div><figcaption><b>Regarder ici</b>Le site s'ouvre dans Anicord, avec des onglets.</figcaption></figure>
-      <figure class="apg"><div class="frame glow"><img src="assets/app-mini.jpg" alt="Près de l'horloge" loading="lazy"></div><figcaption><b>Près de l'horloge</b>Un clic : ce qui passe, et le mode privé.</figcaption></figure>
-      <figure class="apg"><div class="frame glow"><img src="assets/app-history.jpg" alt="Historique" loading="lazy"></div><figcaption><b>Historique</b>Ce que tu as regardé, gardé sur ton PC.</figcaption></figure>
-      <figure class="apg"><div class="frame glow"><img src="assets/app-settings.jpg" alt="Réglages" loading="lazy"></div><figcaption><b>Réglages</b>Navigateur, Regarder ici, ou les deux.</figcaption></figure>
-    </div>
   </section>
 
   <section class="section s2" id="extension">
@@ -456,31 +451,24 @@ footer .get-inner{padding:68px 0 0}
       </article>
 
       <article class="card flush span2 c-big">
-        <h3>Une petite fenêtre, c'est tout</h3>
-        <p class="lead">Ce qui passe, ce que Discord affiche, et de quoi corriger le titre, l'épisode ou le poster.</p>
-        <div class="fade-shot mt-auto" style="aspect-ratio:636/330">
-          <div class="cropped"><div class="pp"><img src="assets/popup.png" alt="La fenêtre d'Anicord : Shingeki no Kyojin, saison finale, partie 2, épisode 9, affiché sur Discord"></div></div>
-        </div>
+        <h3>Regarder ici</h3>
+        <p class="lead">Ouvre ton site dans Anicord, avec des onglets. Titre, épisode et poster toujours justes.</p>
+        <div class="appshot mt-auto"><img src="assets/app-here.jpg" alt="La page Regarder ici d'Anicord" loading="lazy"></div>
       </article>
-
-      <article class="card flush">
-        <h3>S'installe et s'en va proprement</h3>
-        <p class="lead">Un seul fichier pour installer, mettre à jour ou tout retirer.</p>
-        <div class="shot term-shot" aria-hidden="true">
-<div class="term"><em>&gt;</em> anicord-setup.exe
-  Anicord est installe !
-  Derniere etape, dans Chrome :
-    1. Ouvre chrome://extensions
-    2. Active "Developer mode"
-    3. Clique sur "Load unpacked"
-
-<em>&gt;</em> anicord-setup.exe
-Anicord est deja installe.
-  1 = Reinstaller / mettre a jour
-  2 = Desinstaller
-Ton choix : 2
-  Anicord est desinstalle.</div>
-        </div>
+      <article class="card flush c-big">
+        <h3>Près de l'horloge</h3>
+        <p class="lead">Un clic sur l'icône : ce qui passe, et l'interrupteur pour regarder en privé.</p>
+        <div class="appshot mt-auto"><img src="assets/app-mini.jpg" style="object-position:62% 60%" alt="La petite fenêtre d'Anicord près de l'horloge" loading="lazy"></div>
+      </article>
+      <article class="card flush c-big">
+        <h3>Historique</h3>
+        <p class="lead">Tout ce que tu as regardé, gardé sur ton PC.</p>
+        <div class="appshot mt-auto"><img src="assets/app-history.jpg" alt="L'historique d'Anicord" loading="lazy"></div>
+      </article>
+      <article class="card flush span2 c-big">
+        <h3>Réglages</h3>
+        <p class="lead">Ton navigateur, Regarder ici ou les deux. Lancement avec Windows, sites cachés, poster ou logo.</p>
+        <div class="appshot mt-auto"><img src="assets/app-settings.jpg" alt="Les réglages d'Anicord" loading="lazy"></div>
       </article>
     </div>
   </section>
