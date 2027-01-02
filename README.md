@@ -83,7 +83,7 @@
 </td>
 <td width="50%" valign="top">
 
-**Anime, série ou film.** Ton profil affiche « Regarde Anime », « Regarde Série » ou « Regarde Film », selon ce que tu regardes.
+**Anime, série ou film.** Anicord trouve le bon titre et le bon poster pour les trois, même une série comme Dexter ou un film comme Se7en.
 
 </td>
 </tr>
@@ -101,7 +101,7 @@
 </tr>
 </table>
 
-<p align="center"><img src="docs/kinds.png" alt="Regarde Anime : Attack on Titan, Regarde Série : Dexter, Regarde Film : Se7en" width="100%"></p>
+<p align="center"><img src="docs/kinds.png" alt="Attack on Titan, Dexter et Se7en sur un profil Discord" width="100%"></p>
 
 ## Ta première activité
 
