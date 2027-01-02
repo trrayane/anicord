@@ -101,6 +101,8 @@
 </tr>
 </table>
 
+<p align="center"><img src="docs/kinds.png" alt="Regarde Anime : Attack on Titan, Regarde Série : Dexter, Regarde Film : Se7en" width="100%"></p>
+
 ## Ta première activité
 
 1. **Télécharge et lance** [`anicord-app-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-app-setup.exe).
