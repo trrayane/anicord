@@ -89,8 +89,8 @@ let builtFor = null;
 function render() {
   if (builtFor !== S.lang) { builtFor = S.lang; translatePage(S.lang); buildSites(); fixFor = null; }
   const c = S.current;
-  const kind = { anime: "Anime", série: "Série", film: "Film" }[c?.kind] || "Anime";
-  const watching = `${t("Regarde")} ${t(kind)}`;
+  // Discord affiche le nom de l'application Discord, qui s'appelle « Anicord ».
+  const watching = `${t("Regarde")} Anicord`;
   const shown = c && !c.hidden && S.connected;
   for (const chip of [$("#shownChip"), $("#hereChip")]) {
     chip.className = "chip " + (shown ? "ok" : "off");
