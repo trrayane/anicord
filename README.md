@@ -29,6 +29,25 @@
 
 <p align="center"><img src="docs/app.png" alt="L'appli Anicord : Vinland Saga, saison 2, épisode 12, affiché sur Discord" width="100%"></p>
 
+<table>
+<tr>
+<td width="50%"><img src="docs/app-here.png" alt="Regarder ici"></td>
+<td width="50%"><img src="docs/app-mini.png" alt="La petite fenêtre près de l'horloge"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Regarder ici.</b> Le site s'ouvre dans Anicord, avec des onglets. Titre, épisode et poster toujours justes.</sub></td>
+<td align="center"><sub><b>Près de l'horloge.</b> Un clic sur l'icône : ce qui passe, et l'interrupteur pour regarder en privé.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/app-history.png" alt="Historique"></td>
+<td width="50%"><img src="docs/app-settings.png" alt="Réglages"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>Historique.</b> Ce que tu as regardé, gardé sur ton PC.</sub></td>
+<td align="center"><sub><b>Réglages.</b> Navigateur, Regarder ici ou les deux, lancement avec Windows, sites cachés.</sub></td>
+</tr>
+</table>
+
 Tu installes, c'est tout. Anicord démarre avec Windows et attend près de l'horloge. Il trouve ce que tu regardes de deux façons :
 
 | | Dans ton navigateur | Dans Anicord (« Regarder ici ») |

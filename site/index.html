@@ -158,6 +158,8 @@ h2.heading{text-align:center;text-wrap:balance;font:400 42px/45px var(--serif);l
 @media (min-width:48rem){.s1{padding-top:96px}.s2{padding-top:128px}.s3{padding-top:128px;padding-bottom:96px}}
 @media (min-width:64rem){.s1{padding-top:110px}.s2{padding-top:131px}.s3{padding-top:112px;padding-bottom:80px}}
 
+.apps{display:grid;gap:28px;margin-top:56px}@media (min-width:48rem){.apps{grid-template-columns:1fr 1fr}}@media (min-width:64rem){.apps{grid-template-columns:repeat(4,1fr);gap:24px}}
+.apg img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}.apg figcaption{margin-top:14px;color:var(--muted,#a2a5b7);font-size:14px;line-height:1.45}.apg figcaption b{display:block;color:#eeeeef;font:400 22px/1.2 var(--serif);margin-bottom:4px}
 .split{margin-top:56px;display:flex;flex-direction:column;gap:56px}
 .split ol{display:flex;flex-direction:column;gap:56px}
 @media (min-width:48rem){.split{margin-top:48px;gap:48px}.split ol{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}}
@@ -334,6 +336,12 @@ footer .get-inner{padding:68px 0 0}
         <li><h3 class="step-title">Ou regarde dans Anicord</h3><p class="step-text" style="margin-top:8px">Ouvre anime-sama, witanime ou ton site préféré dans l'appli : titre, épisode et poster toujours justes.</p></li>
       </ol>
       <div class="frame glow"><img src="assets/app.jpg" alt="L'appli Anicord : Vinland Saga, saison 2, épisode 12, affiché sur Discord" style="display:block;width:100%;height:auto"></div>
+    </div>
+    <div class="apps">
+      <figure class="apg"><div class="frame glow"><img src="assets/app-here.jpg" alt="Regarder ici" loading="lazy"></div><figcaption><b>Regarder ici</b>Le site s'ouvre dans Anicord, avec des onglets.</figcaption></figure>
+      <figure class="apg"><div class="frame glow"><img src="assets/app-mini.jpg" alt="Près de l'horloge" loading="lazy"></div><figcaption><b>Près de l'horloge</b>Un clic : ce qui passe, et le mode privé.</figcaption></figure>
+      <figure class="apg"><div class="frame glow"><img src="assets/app-history.jpg" alt="Historique" loading="lazy"></div><figcaption><b>Historique</b>Ce que tu as regardé, gardé sur ton PC.</figcaption></figure>
+      <figure class="apg"><div class="frame glow"><img src="assets/app-settings.jpg" alt="Réglages" loading="lazy"></div><figcaption><b>Réglages</b>Navigateur, Regarder ici, ou les deux.</figcaption></figure>
     </div>
   </section>
 
