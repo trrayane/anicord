@@ -142,8 +142,9 @@ function remember(c) {
 // Langue choisie, sinon celle de Windows.
 function lang() {
   if (store.settings.lang) return store.settings.lang;
-  const l = app.getPreferredSystemLanguages().map((x) => x.slice(0, 2)).find((x) => ["fr", "ar", "en"].includes(x));
-  return l || "en";
+  // Le français ou l'arabe gagne s'il est dans la liste Windows, même après l'anglais.
+  const l = app.getPreferredSystemLanguages().map((x) => x.slice(0, 2));
+  return ["fr", "ar"].find((x) => l.includes(x)) || "en";
 }
 
 // ---------- Mises à jour : l'appli regarde les Releases GitHub ----------
@@ -170,6 +171,17 @@ async function setAdblock(on) {
       blocker = await ElectronBlocker.fromPrebuiltAdsAndTracking(fetch, {
         path: cache, read: fs.promises.readFile, write: fs.promises.writeFile
       });
+      // Le bloqueur lance ses scripts sur toute la page sans attraper les échecs
+      // (erreurs « Script failed to execute » + trop d'écouteurs) : on les lance
+      // dans la bonne frame, et un échec (frame déjà fermée) est ignoré.
+      const inject = blocker.onInjectCosmeticFilters;
+      blocker.onInjectCosmeticFilters = (e, url, msg) => inject({
+        frameId: e.frameId, processId: e.processId,
+        sender: {
+          insertCSS: (css, o) => e.sender.insertCSS(css, o).catch(() => {}),
+          executeJavaScript: (js) => (e.senderFrame ?? e.sender).executeJavaScript(js, true).catch(() => {})
+        }
+      }, url, msg);
     }
     if (blocker) on ? blocker.enableBlockingInSession(web) : blocker.disableBlockingInSession(web);
   } catch {} // pas d'Internet au premier lancement : pas de blocage cette fois
