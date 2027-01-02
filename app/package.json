@@ -1,7 +1,7 @@
 {
   "name": "anicord",
   "productName": "Anicord",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Affiche sur Discord l'anime, la série ou le film que tu regardes.",
   "author": "trrayane",
   "license": "MIT",
@@ -10,7 +10,7 @@
   "scripts": {
     "sync": "node sync.js",
     "start": "node sync.js && electron .",
-    "dist": "node sync.js && electron-builder --win nsis"
+    "dist": "node sync.js && electron-builder --win nsis --publish never"
   },
   "devDependencies": {
     "electron": "^45.8.3",
@@ -44,6 +44,18 @@
       "oneClick": true,
       "perMachine": false,
       "shortcutName": "Anicord"
-    }
+    },
+    "artifactName": "anicord-app-setup.${ext}",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "trrayane",
+        "repo": "anicord"
+      }
+    ]
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.7",
+    "electron-updater": "^6.8.11"
   }
 }

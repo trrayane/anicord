@@ -8,6 +8,7 @@
   <a href="#une-vraie-appli-rien-à-mettre-dans-chrome">L'appli</a> ·
   <a href="#le-bon-titre-le-bon-poster-le-bon-épisode">Sur Discord</a> ·
   <a href="#tout-est-dans-lappli">Les pages</a> ·
+  <a href="#nouveau-en-21">Nouveau</a> ·
   <a href="#faq">FAQ</a>
 </p>
 
@@ -71,6 +72,35 @@
 </tr>
 </table>
 
+## Nouveau en 2.1
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Sans pubs.** « Regarder ici » bloque les pubs, les fenêtres surgissantes et les traqueurs, avec les listes d'uBlock Origin.
+
+</td>
+<td width="50%" valign="top">
+
+**Anime, série ou film.** Ton profil affiche « Regarde Anime », « Regarde Série » ou « Regarde Film », selon ce que tu regardes.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Dans ta langue.** Français, English, العربية, avec l'arabe de droite à gauche. Ton statut Discord suit : « Épisode 12 », « Episode 12 », « الحلقة 12 ».
+
+</td>
+<td width="50%" valign="top">
+
+**Toujours à jour.** Une nouvelle version ? Anicord la télécharge et l'installe au prochain démarrage.
+
+</td>
+</tr>
+</table>
+
 ## Ta première activité
 
 1. **Télécharge et lance** [`anicord-app-setup.exe`](https://github.com/trrayane/anicord/releases/latest/download/anicord-app-setup.exe).
@@ -122,7 +152,7 @@ Le résultat doit être exactement le même. Sinon, ne lance pas le fichier.
 <summary><b>Mettre à jour</b></summary>
 <br>
 
-Télécharge le nouvel `anicord-app-setup.exe` et lance-le : il remplace l'ancienne version, tes réglages et ton historique restent.
+Rien à faire depuis la 2.1 : Anicord se met à jour tout seul. Depuis la 2.0, télécharge une fois `anicord-app-setup.exe` et lance-le ; tes réglages et ton historique restent.
 
 </details>
 
@@ -223,7 +253,9 @@ cd app && npm run dist                  # fabriquer l'installeur
 
 Pour mettre le site à jour : `cd site`, puis `vercel deploy --prod`.
 
-Pour utiliser ta propre application Discord : crée-la sur le [portail développeur](https://discord.com/developers/applications) et mets son *Application ID* dans `programme/config.json`. Son nom est celui affiché après « Regarde ».
+Pour utiliser tes propres applications Discord : crée-les sur le [portail développeur](https://discord.com/developers/applications) et mets leur *Application ID* dans `programme/config.json` (`clientId` pour les animes, `seriesClientId` et `filmClientId` pour les séries et les films). Leur nom est celui affiché après « Regarde ».
+
+Pour publier : change `version` dans `app/package.json`, lance `npm run dist` dans `app/`, puis crée une Release avec `anicord-app-setup.exe`, `anicord-app-setup.exe.blockmap` et `latest.yml` (c'est ce que lit la mise à jour automatique).
 
 ## Licence
 

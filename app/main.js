@@ -1,5 +1,7 @@
 // Anicord, version appli : surveille le navigateur (Windows) et son propre navigateur « Regarder ici ».
-import { app, BrowserWindow, WebContentsView, Tray, Menu, ipcMain, shell, screen, nativeImage } from "electron";
+import { app, BrowserWindow, WebContentsView, Tray, Menu, ipcMain, shell, screen, nativeImage, session as sessions } from "electron";
+import updater from "electron-updater";
+import { ElectronBlocker } from "@ghostery/adblocker-electron";
 import { spawn } from "child_process";
 import { createRequire } from "module";
 import fs from "fs";
@@ -9,14 +11,14 @@ import * as discord from "./discord.js";
 const DIR = import.meta.dirname;
 const require = createRequire(import.meta.url);
 const { parseText, splitSeason } = require("./shared/parse.cjs");
-const { clientId } = JSON.parse(fs.readFileSync(path.join(DIR, "shared/config.json"), "utf8"));
+const config = JSON.parse(fs.readFileSync(path.join(DIR, "shared/config.json"), "utf8"));
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
 // ---------- Réglages et données, dans un seul fichier ----------
 const FILE = path.join(app.getPath("userData"), "anicord.json");
 const DEFAULTS = {
-  settings: { mode: "both", show: true, poster: true, hideAfterPause: false, onlyEpisodes: true, hiddenSites: [] },
+  settings: { mode: "both", show: true, poster: true, hideAfterPause: false, onlyEpisodes: true, hiddenSites: [], adblock: true, lang: null },
   fixes: {},   // titre lu → { title, season, episode } corrigés
   history: [], // derniers épisodes vus
   local: {}    // ce que posters.js range dans chrome.storage.local
@@ -115,9 +117,10 @@ async function refresh() {
     source: c.source, browser: c.browser, host: c.host, raw: c.raw, detected,
     title: shown.title, season, part: shown.part, final: shown.final, episode,
     paused: c.paused, duration: c.duration, position: c.current, start: Date.now() - c.current * 1000,
-    cover: poster.cover, posterError: poster.error, customPoster: !!poster.custom, hidden: !!hidden
+    cover: poster.cover, posterError: poster.error, customPoster: !!poster.custom, hidden: !!hidden,
+    kind: poster.kind || (season == null && episode == null ? "film" : "anime"), lang: lang()
   };
-  current.line = discord.stateLine(current);
+  current.line = discord.stateLine(current, current.lang);
   discord.show(hidden ? null : { ...current, cover: store.settings.poster ? current.cover : null });
   remember(current);
   push();
@@ -130,9 +133,46 @@ function remember(c) {
     return;
   }
   lastKey = key;
-  store.history = [{ title: c.title, line: c.line, cover: c.cover, at: Date.now() },
-    ...store.history.filter((h) => `${h.title}|${h.line}` !== `${c.title}|${c.line}`)].slice(0, 60);
+  const { title, season, part, final, episode, cover } = c;
+  store.history = [{ title, season, part, final, episode, line: c.line, cover, at: Date.now() },
+    ...store.history.filter((h) => `${h.title}|${h.line}` !== `${c.title}|${c.line}` && `${h.title}|${h.season}|${h.episode}` !== key)].slice(0, 60);
   save();
+}
+
+// Langue choisie, sinon celle de Windows.
+function lang() {
+  if (store.settings.lang) return store.settings.lang;
+  const l = app.getPreferredSystemLanguages().map((x) => x.slice(0, 2)).find((x) => ["fr", "ar", "en"].includes(x));
+  return l || "en";
+}
+
+// ---------- Mises à jour : l'appli regarde les Releases GitHub ----------
+let update = null; // null, « downloading » ou « ready »
+function watchUpdates() {
+  if (!app.isPackaged) return;
+  const { autoUpdater } = updater;
+  autoUpdater.on("download-progress", () => { if (update !== "downloading") { update = "downloading"; push(); } });
+  autoUpdater.on("update-downloaded", () => { update = "ready"; push(); });
+  autoUpdater.on("error", () => {}); // pas d'Internet : on réessaiera plus tard
+  const check = () => autoUpdater.checkForUpdates().catch(() => {});
+  check();
+  setInterval(check, 6 * 3600_000);
+}
+
+// ---------- Bloqueur de pubs pour « Regarder ici » ----------
+let blocker = null;
+async function setAdblock(on) {
+  const web = sessions.fromPartition("persist:web");
+  try {
+    if (on && !blocker) {
+      // Listes d'uBlock Origin / EasyList, gardées en cache sur le PC.
+      const cache = path.join(app.getPath("userData"), "adblock.bin");
+      blocker = await ElectronBlocker.fromPrebuiltAdsAndTracking(fetch, {
+        path: cache, read: fs.promises.readFile, write: fs.promises.writeFile
+      });
+    }
+    if (blocker) on ? blocker.enableBlockingInSession(web) : blocker.disableBlockingInSession(web);
+  } catch {} // pas d'Internet au premier lancement : pas de blocage cette fois
 }
 
 // ---------- Fenêtres ----------
@@ -143,12 +183,14 @@ const ICON = path.join(DIR, "build/icon.png");
 
 function state() {
   return {
-    current, settings: store.settings, history: store.history,
+    current, settings: store.settings,
+    // la ligne « Saison 2 · Épisode 12 » suit la langue choisie
+    history: store.history.map((h) => ("episode" in h ? { ...h, line: discord.stateLine(h, lang()) } : h)),
     discord: discord.getUser(), connected: discord.isReady(),
     tabs: tabs.map((t) => ({ id: t.id, title: t.view.webContents.getTitle(), url: t.view.webContents.getURL(), icon: t.icon })),
     active, canBack: activeView()?.webContents.navigationHistory.canGoBack(),
     canForward: activeView()?.webContents.navigationHistory.canGoForward(),
-    version: app.getVersion()
+    version: app.getVersion(), lang: lang(), update
   };
 }
 function push() {
@@ -277,6 +319,8 @@ const actions = {
   settings(patch) {
     store.settings = { ...store.settings, ...patch };
     if ("autostart" in patch) app.setLoginItemSettings({ openAtLogin: patch.autostart, args: ["--hidden"] });
+    if ("adblock" in patch) setAdblock(patch.adblock);
+    if ("lang" in patch) lastKey = "";
     save();
     refresh();
   },
@@ -319,6 +363,7 @@ const actions = {
     layoutViews();
   },
   showWindow(page) { mini.hide(); showWindow(page); },
+  installUpdate() { if (update === "ready") { app.isQuitting = true; updater.autoUpdater.quitAndInstall(); } },
   hideMini() { mini.hide(); }
 };
 ipcMain.handle("do", (e, name, arg) => {
@@ -334,8 +379,10 @@ app.whenReady().then(() => {
   createWindow();
   createMini();
   createTray();
-  discord.start(clientId, push);
+  discord.start({ anime: config.clientId, série: config.seriesClientId, film: config.filmClientId }, push);
   watchBrowser();
+  setAdblock(store.settings.adblock);
+  watchUpdates();
   // Le temps avance même sans nouvelles : on recalcule « en pause depuis 5 min » et les onglets muets.
   setInterval(refresh, 10_000);
 });

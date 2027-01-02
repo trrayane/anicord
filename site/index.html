@@ -158,6 +158,14 @@ h2.heading{text-align:center;text-wrap:balance;font:400 42px/45px var(--serif);l
 @media (min-width:48rem){.s1{padding-top:96px}.s2{padding-top:128px}.s3{padding-top:128px;padding-bottom:96px}}
 @media (min-width:64rem){.s1{padding-top:110px}.s2{padding-top:131px}.s3{padding-top:112px;padding-bottom:80px}}
 
+.fx{margin-top:28px;display:flex;flex-direction:column;gap:8px}
+.fx-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#0a0a0d;border:1px solid var(--border);font:12.5px "Cascadia Mono",Consolas,monospace;color:#d6d7dc}
+.fx-row em{font-style:normal;color:#8fb3ff;display:flex;align-items:center;gap:8px}.fx-row em::before{content:"";width:7px;height:7px;border-radius:50%;background:#5b8cff;box-shadow:0 0 10px #5b8cff}
+.fx-kinds{margin-top:28px;display:grid;gap:12px}@media (min-width:48rem){.fx-kinds{grid-template-columns:repeat(3,1fr)}}
+.fx-kinds .discord{min-width:0}.fx-kinds .act .art{width:58px;height:58px}.fx-kinds .act b,.fx-kinds .act p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-langs{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.fx-langs span{flex:1;min-width:150px;text-align:center;padding:22px 12px;border-radius:14px;background:#0a0a0d;border:1px solid var(--border);font:400 34px/1 var(--serif);color:#eeeeef}
+.fx-langs span[lang=ar]{font-family:"Segoe UI",Tahoma,sans-serif;font-size:30px}
 .appshot{margin:28px -8px 0;border:1px solid var(--border);border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -20px 60px -30px #3d63ff66}
 .appshot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
 .c-big .appshot{flex:1;min-height:0}.c-big .appshot img{height:100%;aspect-ratio:auto}
@@ -425,6 +433,30 @@ footer .get-inner{padding:68px 0 0}
         <h3>Réglages</h3>
         <p class="lead">Ton navigateur, Regarder ici ou les deux. Lancement avec Windows, sites cachés, poster ou logo.</p>
         <div class="appshot mt-auto"><img src="assets/app-settings.jpg" alt="Les réglages d'Anicord" loading="lazy"></div>
+      </article>
+      <article class="card">
+        <h3>Sans pubs</h3>
+        <p class="lead">Regarder ici bloque les pubs, les fenêtres surgissantes et les traqueurs, avec les listes d'uBlock Origin.</p>
+        <div class="fx mt-auto"><div class="fx-row"><span>pub avant l'épisode</span><em>bloquée</em></div><div class="fx-row"><span>fenêtre surgissante</span><em>bloquée</em></div><div class="fx-row"><span>traqueur</span><em>bloqué</em></div></div>
+      </article>
+      <article class="card span2">
+        <h3>Anime, série ou film</h3>
+        <p class="lead">Anicord sait ce que tu regardes. Ton profil affiche le bon mot, tout seul.</p>
+        <div class="fx-kinds mt-auto">
+          <div class="discord"><small>Regarde Anime</small><div class="act" style="--img:url(assets/frieren-c.jpg)"><div class="art"><span></span></div><div style="flex:1;min-width:0"><b>Frieren</b><p>Épisode 18</p></div></div></div>
+          <div class="discord"><small>Regarde Série</small><div class="act" style="--img:url(assets/arcane-c.jpg)"><div class="art"><span></span></div><div style="flex:1;min-width:0"><b>Arcane</b><p>Saison 2 · Épisode 3</p></div></div></div>
+          <div class="discord"><small>Regarde Film</small><div class="act" style="--img:url(assets/sintel-c.jpg)"><div class="art"><span></span></div><div style="flex:1;min-width:0"><b>Sintel</b><p>Film · 2010</p></div></div></div>
+        </div>
+      </article>
+      <article class="card span2">
+        <h3>Dans ta langue</h3>
+        <p class="lead">L'appli parle français, anglais et arabe, et s'affiche de droite à gauche en arabe. Ton statut Discord suit.</p>
+        <div class="fx-langs mt-auto"><span>Épisode 12</span><span>Episode 12</span><span lang="ar" dir="rtl">الحلقة 12</span></div>
+      </article>
+      <article class="card">
+        <h3>Toujours à jour</h3>
+        <p class="lead">Une nouvelle version ? Anicord la télécharge et l'installe au prochain démarrage.</p>
+        <div class="fx mt-auto"><div class="fx-row"><span>Anicord 2.1.0</span><em>à jour</em></div><div class="fx-row"><span>nouvelle version</span><em>téléchargée</em></div><div class="fx-row"><span>au redémarrage</span><em>installée</em></div></div>
       </article>
     </div>
   </section>

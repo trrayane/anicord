@@ -7,6 +7,8 @@ const MIN_GAP_MS = 4_000; // Discord limite la fréquence des mises à jour
 const BADGE = "https://raw.githubusercontent.com/trrayane/anicord/main/docs/badge-";
 
 let clientId = "";
+let ids = {};      // application Discord par type : son nom s'affiche après « Regarde »
+let switching = false;
 let socket = null;
 let ready = false;
 let user = null; // compte Discord connecté
@@ -53,7 +55,8 @@ function attach(s) {
     socket = null;
     if (ready) { ready = false; onChange(); }
     lastSent = null;
-    setTimeout(connect, 10_000);
+    setTimeout(connect, switching ? 0 : 10_000);
+    switching = false;
   });
   s.on("data", (chunk) => {
     buf = Buffer.concat([buf, chunk]);
@@ -75,16 +78,25 @@ function attach(s) {
 // Discord veut des textes de 2 à 128 caractères.
 const text = (s) => [...String(s)].slice(0, 120).join("").padEnd(2, "\u200b");
 
-export function stateLine(c) {
+const WORDS = {
+  fr: { final: "Saison finale", season: "Saison", part: "Partie", episode: "Épisode", paused: "En pause", playing: "En lecture" },
+  en: { final: "Final season", season: "Season", part: "Part", episode: "Episode", paused: "Paused", playing: "Playing" },
+  ar: { final: "الموسم الأخير", season: "الموسم", part: "الجزء", episode: "الحلقة", paused: "متوقف مؤقتًا", playing: "قيد التشغيل" }
+};
+const words = (lang) => WORDS[lang] || WORDS.fr;
+
+export function stateLine(c, lang) {
+  const w = words(lang);
   return [
-    c.final ? "Saison finale" : c.season != null && `Saison ${c.season}`,
-    c.part != null && `Partie ${c.part}`,
-    c.episode != null && `Épisode ${c.episode}`
+    c.final ? w.final : c.season != null && `${w.season} ${c.season}`,
+    c.part != null && `${w.part} ${c.part}`,
+    c.episode != null && `${w.episode} ${c.episode}`
   ].filter(Boolean).join(" · ");
 }
 
 function buildActivity(c) {
-  const state = [stateLine(c), c.paused && "En pause"].filter(Boolean).join(" · ");
+  const w = words(c.lang);
+  const state = [stateLine(c, c.lang), c.paused && w.paused].filter(Boolean).join(" · ");
   const a = { type: 3, status_display_type: 2, details: text(c.title), instance: false };
   if (state) a.state = text(state);
   if (!c.paused && c.duration) a.timestamps = { start: c.start, end: c.start + Math.round(c.duration * 1000) };
@@ -92,7 +104,7 @@ function buildActivity(c) {
     a.assets = {
       large_image: c.cover, large_text: text(c.title),
       small_image: BADGE + (c.paused ? "pause" : "play") + ".png",
-      small_text: c.paused ? "En pause" : "En lecture"
+      small_text: c.paused ? w.paused : w.playing
     };
   }
   return a;
@@ -118,15 +130,24 @@ function sync() {
   socket.write(frame(1, { cmd: "SET_ACTIVITY", args, nonce: randomUUID() }));
 }
 
-export function start(id, changed) {
-  clientId = id;
+// list : { anime, série, film } ; seul « anime » est obligatoire.
+export function start(list, changed) {
+  ids = list;
+  clientId = ids.anime;
   onChange = changed;
   connect();
 }
 
-// c : { title, season, part, final, episode, paused, duration, start, cover } ou null
+// c : { kind, title, season, part, final, episode, paused, duration, start, cover } ou null
 export function show(c) {
   wanted = c;
+  const id = (c && ids[c.kind]) || ids.anime;
+  if (c && id !== clientId) {
+    // Une autre application Discord : il faut une nouvelle connexion.
+    clientId = id;
+    if (socket) { switching = true; socket.end(); }
+    return;
+  }
   sync();
 }
 

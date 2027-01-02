@@ -118,13 +118,17 @@ const SOURCES = {
   }
 };
 
+const ANIME = ["AniList", "Jikan", "Kitsu"];
+
 async function search(key, title, season, movie) {
   const queries = season > 1 ? [`${title} Season ${season}`, title] : [title];
-  const names = ["AniList", "Jikan", "Kitsu", ...(movie ? ["Wikipedia", "Wikipédia FR", "TVMaze"] : ["TVMaze", "Wikipedia", "Wikipédia FR"])];
+  const names = [...ANIME, ...(movie ? ["Wikipedia", "Wikipédia FR", "TVMaze"] : ["TVMaze", "Wikipedia", "Wikipédia FR"])];
   const want = seasonOf(queries[0]);
-  const save = async (url) => {
-    const { covers } = await chrome.storage.session.get({ covers: {} });
-    await chrome.storage.session.set({ covers: { ...covers, [key]: url } });
+  // kind : « anime », « série » ou « film », selon la source qui a trouvé le poster.
+  const kindOf = (name, item) => (item.isMovie ? "film" : ANIME.includes(name) ? "anime" : "série");
+  const save = async ({ img, kind }) => {
+    const { covers, kinds } = await chrome.storage.session.get({ covers: {}, kinds: {} });
+    await chrome.storage.session.set({ covers: { ...covers, [key]: img }, kinds: { ...kinds, [key]: kind } });
     errors.delete(key);
   };
   const problems = [];
@@ -136,8 +140,11 @@ async function search(key, title, season, movie) {
         const items = await find(q, movie);
         const good = items.filter((i) => seasonOfItem(i) === want);
         const pick = good.find((i) => i.isMovie === movie) || good[0];
-        if (pick) return save(pick.img);
-        if (items.length) fallback ??= (items.find((i) => i.isMovie === movie) || items[0]).img;
+        if (pick) return save({ img: pick.img, kind: kindOf(name, pick) });
+        if (items.length) {
+          const item = items.find((i) => i.isMovie === movie) || items[0];
+          fallback ??= { img: item.img, kind: kindOf(name, item) };
+        }
         problems.push(`${name} : ${items.length ? "pas la bonne saison" : "aucun résultat"}`);
       } catch (e) {
         problems.push(`${name} : ${e.name === "TimeoutError" ? "trop lent" : e.message}`);
@@ -154,8 +161,8 @@ export async function getPoster({ title, season, episode }) {
   if (posters[title]) return { cover: posters[title], custom: posters[title] };
   const movie = season == null && episode == null; // ni saison ni épisode : sûrement un film
   const key = `${title}|${season}|${movie}`;
-  const { covers } = await chrome.storage.session.get({ covers: {} });
-  if (covers[key]) return { cover: covers[key] };
+  const { covers, kinds } = await chrome.storage.session.get({ covers: {}, kinds: {} });
+  if (covers[key]) return { cover: covers[key], kind: kinds[key] };
   const failed = errors.get(key);
   if (!searching.has(key) && !(failed && Date.now() - failed.at < RETRY_MS)) {
     searching.set(key, search(key, title, season, movie).finally(() => searching.delete(key)));
