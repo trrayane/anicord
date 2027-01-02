@@ -544,11 +544,11 @@ if (moves) (async () => {
   // au défilement
   const h2 = id => $(`#${id} h2`);
   if (phone) {
-    for (const id of ["extension", "discord", "partout"]) { const t = timeline(); words(t, h2(id), 0); onView(h2(id), t); }
-    for (const li of $$("#extension li, #discord li")) { const t = timeline(); from(t, li, 0, { y: 28 }); onView(li, t); }
-    for (const f of $$("#extension .frame, #discord .frame")) { const t = timeline(); from(t, f, 0, { y: 70, scale: .97, duration: 1.1 }); onView(f, t); }
+    for (const id of ["appli", "extension", "discord", "partout"]) { const t = timeline(); words(t, h2(id), 0); onView(h2(id), t); }
+    for (const li of $$("#appli li, #extension li, #discord li")) { const t = timeline(); from(t, li, 0, { y: 28 }); onView(li, t); }
+    for (const f of $$("#appli .frame, #extension .frame, #discord .frame")) { const t = timeline(); from(t, f, 0, { y: 70, scale: .97, duration: 1.1 }); onView(f, t); }
   } else {
-    for (const id of ["extension", "discord"]) {
+    for (const id of ["appli", "extension", "discord"]) {
       const t = timeline(), sec = $(`#${id}`);
       words(t, h2(id), 0);
       $$("li", sec).forEach((li, n) => from(t, li, id === "extension" ? [.3, 1.3, 2.4][n] : .3 + n * .9, { y: 28 }));
@@ -565,10 +565,12 @@ if (moves) (async () => {
     posters: (t, c, at) => from(t, $$(".wall i", c), at + .55, { scale: .5, duration: .55, stagger: .04, ease: pop }),
     pause: (t, c, at) => from(t, $$(".states .discord", c), at + 1, { y: 20, duration: .9, stagger: .1, ease: travel }),
   };
+  // les captures de l'appli montent dans leur carte, un peu après la carte
+  const shot = (t, c, at) => from(t, $(".appshot", c), at + .45, { y: 60, duration: 1.2, ease: travel });
   $$("#partout article").forEach((c, r) => {
     const t = timeline(), at = phone ? 0 : r % 2 * .13;
     from(t, c, at, { y: phone ? 70 : desk ? 90 : 80, scale: .97, duration: 1.1 });
-    extra[c.id]?.(t, c, at);
+    (extra[c.id] || shot)(t, c, at);
     onView(c, t, .8);
   });
   const ft = timeline();
