@@ -5,7 +5,7 @@ const errors = new Map();
 const RETRY_MS = 60_000;
 
 async function getJson(url, options) {
-  const r = await fetch(url, { ...options, signal: AbortSignal.timeout(10_000) });
+  const r = await fetch(url, { ...options, signal: AbortSignal.timeout(5_000) });
   if (!r.ok) throw new Error("erreur " + r.status);
   return r.json();
 }
@@ -133,11 +133,17 @@ async function search(key, title, season, movie) {
   };
   const problems = [];
   let fallback = null; // bon titre mais autre saison : seulement si aucune source n'a la bonne
-  for (const name of names) {
-    const find = SOURCES[name];
-    for (const q of queries) {
+  // Toutes les sources en même temps (une série ne doit pas attendre les sites d'anime),
+  // puis on garde la première dans l'ordre de priorité.
+  const asked = names.map((name) => queries.map((q) => {
+    const r = SOURCES[name](q, movie);
+    r.catch(() => {}); // pas attendue si une source avant elle trouve
+    return r;
+  }));
+  for (const [n, name] of names.entries()) {
+    for (const [j] of queries.entries()) {
       try {
-        const items = await find(q, movie);
+        const items = await asked[n][j];
         const good = items.filter((i) => seasonOfItem(i) === want);
         const pick = good.find((i) => i.isMovie === movie) || good[0];
         if (pick) return save({ img: pick.img, kind: kindOf(name, pick) });
