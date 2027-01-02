@@ -158,9 +158,6 @@ h2.heading{text-align:center;text-wrap:balance;font:400 42px/45px var(--serif);l
 @media (min-width:48rem){.s1{padding-top:96px}.s2{padding-top:128px}.s3{padding-top:128px;padding-bottom:96px}}
 @media (min-width:64rem){.s1{padding-top:110px}.s2{padding-top:131px}.s3{padding-top:112px;padding-bottom:80px}}
 
-.fx{margin-top:28px;display:flex;flex-direction:column;gap:8px}
-.fx-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#0a0a0d;border:1px solid var(--border);font:12.5px "Cascadia Mono",Consolas,monospace;color:#d6d7dc}
-.fx-row em{font-style:normal;color:#8fb3ff;display:flex;align-items:center;gap:8px}.fx-row em::before{content:"";width:7px;height:7px;border-radius:50%;background:#5b8cff;box-shadow:0 0 10px #5b8cff}
 .fx-kinds{margin-top:28px;display:grid;gap:12px}@media (min-width:48rem){.fx-kinds{grid-template-columns:repeat(3,1fr)}}
 .fx-kinds .discord{min-width:0}.fx-kinds .act .art{width:58px;height:58px}.fx-kinds .act b,.fx-kinds .act p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .appshot{margin:28px -8px 0;border:1px solid var(--border);border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -20px 60px -30px #3d63ff66}
@@ -431,12 +428,7 @@ footer .get-inner{padding:68px 0 0}
         <p class="lead">Ton navigateur, Regarder ici ou les deux. Lancement avec Windows, sites cachés, poster ou logo.</p>
         <div class="appshot mt-auto"><img src="assets/app-settings.jpg" alt="Les réglages d'Anicord" loading="lazy"></div>
       </article>
-      <article class="card">
-        <h3>Sans pubs</h3>
-        <p class="lead">Regarder ici bloque les pubs, les fenêtres surgissantes et les traqueurs, avec les listes d'uBlock Origin.</p>
-        <div class="fx mt-auto"><div class="fx-row"><span>pub avant l'épisode</span><em>bloquée</em></div><div class="fx-row"><span>fenêtre surgissante</span><em>bloquée</em></div><div class="fx-row"><span>traqueur</span><em>bloqué</em></div></div>
-      </article>
-      <article class="card span2">
+      <article class="card" style="grid-column:1/-1">
         <h3>Anime, série ou film</h3>
         <p class="lead">Anicord sait ce que tu regardes. Ton profil affiche le bon mot, tout seul.</p>
         <div class="fx-kinds mt-auto">
